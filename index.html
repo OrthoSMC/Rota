@@ -22,7 +22,7 @@
   --weekend:#F5F0E6; --scrim:rgba(8,15,25,.45); --hero:#0B1A2B;
   --d-cons:#4F46E5; --d-cons-s:#ECEBFD; --d-tl:#B45309; --d-tl-s:#FDF1DD; --d-ot:#0E7C70; --d-ot-s:#DDF2EE;
   --d-wd:#0369A1; --d-wd-s:#E1F0FA; --d-ae:#BE185D; --d-ae-s:#FCE7F1; --d-mc:#7C3AED; --d-mc-s:#F1EAFE;
-  --d-tr:#C2410C; --d-tr-s:#FDEBDF; --d-sb:#475569; --d-sb-s:#EAEEF3; --d-in:#4D7C0F; --d-in-s:#EEF6E0;
+  --d-tr:#C2410C; --d-tr-s:#FDEBDF; --d-sb:#475569; --d-sb-s:#EAEEF3; --d-in:#4D7C0F; --d-in-s:#EEF6E0; --d-it:#0E7490; --d-it-s:#DFF3F8; --d-sc:#B42318; --d-sc-s:#FEE4E2;
   --f-ui:"Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --f-mono:"IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
@@ -35,7 +35,7 @@
   --weekend:#151F2B; --scrim:rgba(0,0,0,.6); --hero:#123A4A;
   --d-cons:#A9A5FF; --d-cons-s:#1F1E47; --d-tl:#F5B759; --d-tl-s:#33250F; --d-ot:#3CCFBD; --d-ot-s:#0E2F2D;
   --d-wd:#6CC1F0; --d-wd-s:#0D2537; --d-ae:#F589B9; --d-ae-s:#3A1427; --d-mc:#C4A2FF; --d-mc-s:#271A44;
-  --d-tr:#FB9A63; --d-tr-s:#381C0E; --d-sb:#AAB8C9; --d-sb-s:#1A2533; --d-in:#A9D46A; --d-in-s:#1D2A10;
+  --d-tr:#FB9A63; --d-tr-s:#381C0E; --d-sb:#AAB8C9; --d-sb-s:#1A2533; --d-in:#A9D46A; --d-in-s:#1D2A10; --d-it:#67D3EA; --d-it-s:#0B2A33; --d-sc:#FDA29B; --d-sc-s:#3A1513;
   color-scheme:dark}}
 :root[data-theme="dark"]{
   --rail:#060E18; --rail-2:#122337; --rail-fg:#D3DEEA; --rail-mute:#6E8298;
@@ -46,7 +46,7 @@
   --weekend:#151F2B; --scrim:rgba(0,0,0,.6); --hero:#123A4A;
   --d-cons:#A9A5FF; --d-cons-s:#1F1E47; --d-tl:#F5B759; --d-tl-s:#33250F; --d-ot:#3CCFBD; --d-ot-s:#0E2F2D;
   --d-wd:#6CC1F0; --d-wd-s:#0D2537; --d-ae:#F589B9; --d-ae-s:#3A1427; --d-mc:#C4A2FF; --d-mc-s:#271A44;
-  --d-tr:#FB9A63; --d-tr-s:#381C0E; --d-sb:#AAB8C9; --d-sb-s:#1A2533; --d-in:#A9D46A; --d-in-s:#1D2A10;
+  --d-tr:#FB9A63; --d-tr-s:#381C0E; --d-sb:#AAB8C9; --d-sb-s:#1A2533; --d-in:#A9D46A; --d-in-s:#1D2A10; --d-it:#67D3EA; --d-it-s:#0B2A33; --d-sc:#FDA29B; --d-sc-s:#3A1513;
   color-scheme:dark}
 
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -222,6 +222,7 @@ button.stat[aria-pressed="true"]{border-color:var(--accent);background:var(--acc
 .sheet h3{font-size:21px;margin:0}
 .sheet .sub{color:var(--mute);font-size:13.5px}
 .btn{border:1px solid var(--line-2);background:var(--surface);border-radius:12px;padding:11px 14px;font-weight:700;font-size:14px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+a.btn,a.iconbtn{text-decoration:none}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
 .btn.block{width:100%}
 .list{display:flex;flex-direction:column;gap:6px}
@@ -310,6 +311,24 @@ button.stat[aria-pressed="true"]{border-color:var(--accent);background:var(--acc
 .doccard{display:flex;flex-direction:column;gap:4px}.upl{display:flex;flex-direction:column;gap:10px;margin-top:14px}
 .pdftools{display:flex;align-items:center;gap:6px;margin:12px 0 8px}.pdftools .search{flex:1;min-width:0;min-height:40px;padding:6px 10px}.pdftools .iconbtn{font-size:20px;font-weight:700;color:var(--fg)}
 #pdfpages{overflow-x:auto;padding:4px 0 8px}.pdfpage{position:relative;margin:0 auto 12px;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.18)}.pdfpage canvas{display:block}
+.cwk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.cwd{border:1px solid var(--line);border-radius:10px;padding:6px 6px 7px;min-height:54px;font-size:12px;background:var(--surface)}
+.cwd>b{display:block;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin-bottom:3px}
+.cwd.now{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.cp{display:block;border-radius:7px;padding:3px 6px;margin-top:3px;font-weight:700;font-size:12px;line-height:1.25;background:var(--c-s);color:var(--c)}
+.cp small{display:block;font-weight:500;font-size:10.5px;opacity:.85}
+.cp.chk{box-shadow:inset 0 0 0 1.5px var(--warn)}
+.clegend{display:flex;flex-wrap:wrap;gap:6px}.clegend .cp{display:inline-block;margin:0}
+.nd{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.nd:first-child{border-top:0}
+.prow2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}.prow2:first-child{border-top:0}
+.prow2 .pn{font-weight:600;font-size:14.5px}.prow2 .pm{font-size:12px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fee{font:600 15px var(--f-mono);text-align:right;white-space:nowrap}.fee small{display:block;font:600 10.5px var(--f-ui);color:var(--mute)}
+.pcodes{display:flex;flex-wrap:wrap;gap:6px;margin:5px 0 4px}.pcode{font:600 12.5px var(--f-mono);background:var(--accent-soft);color:var(--fg);border-radius:7px;padding:3px 8px}.pcode small{font:700 10px var(--f-ui);color:var(--accent);margin-right:6px;text-transform:uppercase;letter-spacing:.04em}
+.mod{font:600 10px var(--f-mono);border-radius:5px;padding:2px 5px;background:var(--sunk);color:var(--mute)}
+@media (max-width:420px){.cwd{padding:5px 4px}.cp{font-size:11px;padding:3px 4px}}
+.cline{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:start;background:var(--c-s);border-radius:12px;padding:9px 10px}
+.cic{width:36px;height:36px;border-radius:10px;background:var(--surface);color:var(--c);display:grid;place-items:center}.cic svg{width:20px;height:20px}
+.clab{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c);margin-bottom:2px}.cday{font-weight:600;font-size:14px;color:var(--fg)}
 .pdfhit{position:absolute;background:rgba(255,196,0,.4);border-radius:2px;pointer-events:none}.pdfhit.cur{background:rgba(255,140,0,.45);outline:2px solid #E8590C}
 </style>
 </head>
@@ -358,9 +377,9 @@ const GRADE={unconfirmed:'?',consultant:'C',senior:'S',transitional:'R4',junior:
 const GRADE_NAME={unconfirmed:'Grade not set',consultant:'Consultant',senior:'Senior',transitional:'Junior/Senior (R4)',junior:'Junior',rotator:'Rotator (outside rotation)',intern:'Intern',inactive:'Removed'};
 const DUTY={
   cons:{label:'Consultant on call',tag:'CON',c:'cons'},tl:{label:'Team Leader',tag:'TL',c:'tl'},ot:{label:'Operation Theatre',tag:'OT',c:'ot'},
-  wards:{label:'Wards',tag:'WD',c:'wd'},ae:{label:'A&E',tag:'A&E',c:'ae'},interns:{label:'Interns / Rotators',tag:'I/R',c:'in'},
+  wards:{label:'Wards',tag:'WD',c:'wd'},ae:{label:'A&E',tag:'A&E',c:'ae'},interns:{label:'Rotators',tag:'ROT',c:'in'},intern:{label:'Intern',tag:'INT',c:'it'},
   mcj:{label:'Morning call · junior',tag:'MC·J',c:'mc'},mcs:{label:'Morning call · senior',tag:'MC·S',c:'mc'},
-  tr:{label:'Trauma O.T.',tag:'TR',c:'tr'},sb:{label:'Standby & Help',tag:'SB',c:'sb'}};
+  tr:{label:'Trauma O.T.',tag:'TR',c:'tr'},sb:{label:'Standby & Help',tag:'SB',c:'sb'},scd:{label:'SCD clinic',tag:'SCD',c:'sc'}};
 const cv=k=>`--c:var(--d-${k});--c-s:var(--d-${k}-s)`;
 const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],DOWL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -379,7 +398,7 @@ let TODAY=onCallDateAt(new Date());   // on-call day runs 07:00 → 07:00 (Bahra
 let todayIdx=idxOf[TODAY]??(TODAY<days[0].d?0:days.length-1);
 let inRange=idxOf[TODAY]!==undefined;
 const sess=k=>{try{return sessionStorage.getItem(k)}catch(e){return null}};
-let state={admin:!!sess('orthoPw'),adminLoaded:false,sheetUrl:'',adminTab:sess('orthoAdminTab')||'requests',wGroup:'senior',wMetric:'oc',wMonth:null,wSort:'desc',uf:null,leaveReqs:[],sheetPreview:false,publishedMsg:'',mf:null,date:todayIdx,me:store.get('me',null),rota:'oncall',month:days[todayIdx].d.slice(0,7),grid:true,past:false,q:'',teamTab:'staff',requests:[]};
+let state={admin:!!sess('orthoPw'),adminLoaded:false,sheetUrl:'',adminTab:sess('orthoAdminTab')||'requests',wGroup:'senior',wMetric:'oc',wMonth:null,wSort:'desc',uf:null,leaveReqs:[],sheetPreview:false,publishedMsg:'',mf:null,date:todayIdx,me:store.get('me',null),rota:'oncall',month:days[todayIdx].d.slice(0,7),grid:true,past:false,q:'',teamTab:'firms',requests:[]};
 if(state.me&&!STAFF[state.me])state.me=null;
 
 const seesLeave=()=>(state.admin&&state.adminLoaded)||(!!state.me&&DEMO.coordinators.includes(state.me));
@@ -396,6 +415,7 @@ function duties(i){
   if(j)out.push({n:j,k:'mcj',rota:'mo'});if(s)out.push({n:s,k:'mcs',rota:'mo'});
   t.forEach(n=>n&&out.push({n,k:'tr',detail:'with '+t.filter(o=>o!==n).join(''),rota:'mo'}));
   sb.forEach((n,c)=>n&&out.push({n,k:'sb',rota:'mo'}));
+  if(x.mo[4])out.push({n:x.mo[4],k:'scd',rota:'mo'});
   return out;
 }
 function myDuties(n){const out=[];days.forEach(d=>{const seen=new Set();duties(d.i).forEach(x=>{if(isPerson(x.n)&&canon(x.n)===n){const key=x.k;if(x.k==='cons'){if(seen.has('cons'))return;seen.add('cons');const subs=duties(d.i).filter(y=>y.k==='cons'&&canon(y.n)===n).map(y=>y.detail);out.push({...x,i:d.i,detail:subs.join(' + ')});return}out.push({...x,i:d.i})}})});return out}
@@ -409,6 +429,7 @@ function applyReq(r){
   if(r.k==='mcs'&&canon(x.mo[1])===r.from)x.mo[1]=r.to;
   if(r.k==='tr')x.mo[2]=x.mo[2].map(n=>canon(n)===r.from?r.to:n);
   if(r.k==='sb')x.mo[3]=x.mo[3].map(n=>canon(n)===r.from?r.to:n);
+  if(r.k==='scd'&&canon(x.mo[4])===r.from)x.mo[4]=r.to;
 }
 // ---------- rule checks (same rules as the database) ----------
 function checks(){
@@ -432,9 +453,9 @@ const upcoming=a=>a.filter(x=>x.i>=todayIdx);
 let alertCount=upcoming(CHK.gap).length+upcoming(CHK.leave).length+upcoming(CHK.unres).length+upcoming(CHK.grade).length;
 
 // ---------- requests (stored in the "Requests" tab of the Sheet) ----------
-const K_OF_LABEL=Object.fromEntries(Object.entries(DUTY).map(([k,v])=>[v.label,k]));K_OF_LABEL['Interns']='interns';
+const K_OF_LABEL=Object.fromEntries(Object.entries(DUTY).map(([k,v])=>[v.label,k]));K_OF_LABEL['Interns']='interns';K_OF_LABEL['Interns / Rotators']='interns';
 // The Sheet column may say INTERNS or INTERNS / ROTATOR: name each person's duty from their grade on the Staff tab.
-const ownLabel=(k,n)=>{if(k!=='interns')return DUTY[k].label;const g=STAFF[canon(n)]?.g;return g==='rotator'?'Rotator on call':g==='intern'?'Intern on call':'Interns / Rotators'};
+const ownLabel=(k,n)=>{if(k!=='interns')return DUTY[k].label;const g=STAFF[canon(n)]?.g;return g==='intern'?'Intern on call':'Rotator on call'};
 const isoOf=v=>{v=String(v||'').trim();if(/^\d{4}-\d{2}-\d{2}/.test(v))return v.slice(0,10);const m=v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);if(m)return `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;return v};
 const fmtD=iso=>{const i=idxOf[iso];if(i!==undefined)return fmt(i);const d=new Date(iso+'T00:00:00Z');return isNaN(d)?esc(iso):`${DOW[d.getUTCDay()]} ${d.getUTCDate()} ${MON[d.getUTCMonth()]}`};
 const LEAVE_KIND=l=>(LEAVE_TYPES.find(t=>t[1]===l)||[''])[0];
@@ -502,9 +523,9 @@ function viewToday(){
     return `<button class="tile ${cls}" ${n&&isPerson(n)?`data-person="${esc(canon(n))}"`:'disabled'}><span class="ic">${SUBICON[k]}</span><span class="tx"><small>${lab}${c===0?' · on call':''}</small><b>${esc(name)}</b></span></button>`}).join('');
   const row=(k,label,list,empty='—')=>{const l=list.filter(Boolean);return `<div class="duty" style="${cv(DUTY[k].c)}">${tag(k)}<div><div class="lbl">${label}</div><div class="people">${l.length?l.map(n=>chip(n,iso,{showGrade:k==='ae'})).join(''):`<span class="none">${empty}</span>`}</div></div></div>`};
   const ae=oc.slice(11,15).filter(Boolean),aeS=ae.filter(n=>STAFF[canon(n)]?.g==='senior').length;
-  const oncall=`<div class="card">${row('tl','Team Leader',[oc[7]])}${row('ot','Operation Theatre',[oc[8],oc[9]])}${row('wards','Wards',[oc[10]])}${row('ae',`A&E · ${ae.length} doctors, ${aeS} senior`,ae)}${oc[15]?row('interns','Interns / Rotators',[oc[15]]):''}</div>`;
+  const oncall=`<div class="card">${row('tl','Team Leader',[oc[7]])}${row('ot','Operation Theatre',[oc[8],oc[9]])}${row('wards','Wards',[oc[10]])}${row('ae',`A&E · ${ae.length} doctors, ${aeS} senior`,ae)}${oc[15]?row('interns','Rotators',[oc[15]]):''}${internRow(x)}</div>`;
   const morning=x.dow>4?`<div class="card"><span class="none">No morning duties on Fridays and Saturdays.</span></div>`:
-   `<div class="card">${row('mcj','Junior morning call',[j])}${row('mcs','Senior morning call',[s])}${(x.dow===0||x.dow===3)?`<div class="duty" style="${cv('tr')}">${tag('tr')}<div><div class="lbl">Trauma O.T.</div><div class="pair">${t.map(n=>chip(n,iso)).join('<span>/</span>')}</div></div></div>`:''}${row('sb','Standby & Help',sb)}</div>`;
+   `<div class="card">${row('mcj','Junior morning call',[j])}${row('mcs','Senior morning call',[s])}${(x.dow===0||x.dow===3)?`<div class="duty" style="${cv('tr')}">${tag('tr')}<div><div class="lbl">Trauma O.T.</div><div class="pair">${t.map(n=>chip(n,iso)).join('<span>/</span>')}</div></div></div>`:''}${row('sb','Standby & Help',sb)}${hasScd(x.d)?row('scd','SCD clinic',[x.mo[4]]):''}</div>`;
   return `${topbar(i===todayIdx&&inRange?'Active on-call':'Orthopaedics on call',fmtLong(i),strip())}
   <div class="today-cols"><div>
     <div class="section" style="margin-top:6px">${activeBanner(i)}</div>
@@ -517,6 +538,7 @@ function viewToday(){
   </div></div>`;
 }
 
+const hasScd=iso=>days.some(d=>d.d.slice(0,7)===iso.slice(0,7)&&d.mo[4]);
 // ---------- Rota ----------
 function monthTabs(){const ms=[...new Set(days.map(d=>d.d.slice(0,7)))];return `<div class="seg" role="group" aria-label="Month">${ms.map(m=>`<button aria-pressed="${m===state.month}" data-month="${m}">${MON[+m.slice(5)-1]}${META.drafts.includes(m)?' · draft':''}</button>`).join('')}</div>`}
 function viewRota(){
@@ -534,22 +556,23 @@ function cardOnCall(x){
   const cons=SUBS.map(([k,lab],c)=>oc[c]?`<button class="mini${c===0?' gen':''}" ${isPerson(oc[c])?`data-person="${esc(canon(oc[c]))}"`:''} title="${lab}">${SUBICON[k]}${esc(oc[c]==='NEURO'?'Neuro':canon(oc[c]))}</button>`:'').join('');
   const r=(k,l)=>{l=l.filter(Boolean);return l.length?`<div class="r" style="${cv(DUTY[k].c)}">${tag(k)}<div class="people">${l.map(n=>chip(n,iso)).join('')}</div></div>`:''};
   return `<article class="dcard${x.we?' we':''}${x.i===todayIdx&&inRange?' today':''}" id="d${x.i}"><header><b>${fmt(x.i)}</b>${x.i===todayIdx&&inRange?`<span class="badge">TODAY</span>`:!oc[0]?`<span class="badge" style="--c:var(--alert);--c-s:var(--alert-soft)">NO GENERAL</span>`:''}</header>
-    <div class="consline">${cons}</div>${r('tl',[oc[7]])}${r('ot',[oc[8],oc[9]])}${r('wards',[oc[10]])}${r('ae',oc.slice(11,15))}${r('interns',[oc[15]])}</article>`;
+    <div class="consline">${cons}</div>${r('tl',[oc[7]])}${r('ot',[oc[8],oc[9]])}${r('wards',[oc[10]])}${r('ae',oc.slice(11,15))}${r('interns',[oc[15]])}${(x.it||[]).length?`<div class="r" style="${cv('it')}">${tag('intern')}<div class="people">${x.it.map(internChip).join('')}</div></div>`:''}</article>`;
 }
 function cardMorning(x){
   const [j,s,t,sb]=x.mo,iso=x.d;const r=(k,l)=>{l=l.filter(Boolean);return l.length?`<div class="r" style="${cv(DUTY[k].c)}">${tag(k)}<div class="people">${l.map(n=>chip(n,iso)).join('')}</div></div>`:''};
-  return `<article class="dcard${x.i===todayIdx&&inRange?' today':''}" id="d${x.i}"><header><b>${fmt(x.i)}</b>${x.i===todayIdx&&inRange?`<span class="badge">TODAY</span>`:''}</header>${r('mcj',[j])}${r('mcs',[s])}${r('tr',t)}${r('sb',sb)}</article>`;
+  return `<article class="dcard${x.i===todayIdx&&inRange?' today':''}" id="d${x.i}"><header><b>${fmt(x.i)}</b>${x.i===todayIdx&&inRange?`<span class="badge">TODAY</span>`:''}</header>${r('mcj',[j])}${r('mcs',[s])}${r('tr',t)}${r('sb',sb)}${r('scd',[x.mo[4]])}</article>`;
 }
 function gridOnCall(ms){
   const sub=['General','Spine','Pelvis','Paeds','Hip & Knee','Upper limb','Foot','','OT','OT','Wards','','','','',''];
-  const gs=new Set([0,7,8,11,15]);
-  const head=`<thead><tr><th class="d" rowspan="2">Date</th><th class="grp gs" colspan="7" style="${cv('cons')}">Consultants</th><th class="grp gs" style="${cv('tl')}">Team leader</th><th class="grp gs" colspan="3" style="${cv('ot')}">Operation theatre</th><th class="grp gs" colspan="4" style="${cv('ae')}">Accident &amp; Emergency</th><th class="grp gs" style="${cv('in')}">Interns / Rotators</th></tr><tr>${sub.map((h,c)=>`<th class="${gs.has(c)?'gs':''}">${h}</th>`).join('')}</tr></thead>`;
-  return `<div class="tablewrap"><table class="rota">${head}<tbody>${ms.map(x=>`<tr class="${x.we?'we':''}${x.i===todayIdx&&inRange?' today':''}"><td class="d">${String(x.dd).padStart(2,'0')} ${DOW[x.dow]}</td>${x.oc.map((n,c)=>{const g=gs.has(c)?'gs ':'';if(!n)return c===0?`<td class="${g}gap">MISSING</td>`:`<td class="${g}"></td>`;return `<td class="${g}n${seesLeave()&&isPerson(n)&&leaveOf(n,x.d).length?' lv':''}">${editable(x.i,K_OF_COL(c),n,esc(n==='NEURO'?'NEURO':canon(n)))}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const gs=new Set([0,7,8,11,15]),hasIn=ms.some(x=>x.hasIn);
+  const head=`<thead><tr><th class="d" rowspan="2">Date</th><th class="grp gs" colspan="7" style="${cv('cons')}">Consultants</th><th class="grp gs" style="${cv('tl')}">Team leader</th><th class="grp gs" colspan="3" style="${cv('ot')}">Operation theatre</th><th class="grp gs" colspan="4" style="${cv('ae')}">Accident &amp; Emergency</th><th class="grp gs" style="${cv('in')}">Rotators</th>${hasIn?`<th class="grp gs" style="${cv('it')}">Interns rota</th>`:''}</tr><tr>${sub.map((h,c)=>`<th class="${gs.has(c)?'gs':''}">${h}</th>`).join('')}${hasIn?'<th class="gs"></th>':''}</tr></thead>`;
+  return `<div class="tablewrap"><table class="rota">${head}<tbody>${ms.map(x=>`<tr class="${x.we?'we':''}${x.i===todayIdx&&inRange?' today':''}"><td class="d">${String(x.dd).padStart(2,'0')} ${DOW[x.dow]}</td>${x.oc.map((n,c)=>{const g=gs.has(c)?'gs ':'';if(!n)return c===0?`<td class="${g}gap">MISSING</td>`:`<td class="${g}"></td>`;return `<td class="${g}n${seesLeave()&&isPerson(n)&&leaveOf(n,x.d).length?' lv':''}">${editable(x.i,K_OF_COL(c),n,esc(n==='NEURO'?'NEURO':canon(n)))}</td>`}).join('')}${hasIn?`<td class="gs n">${(x.it||[]).map(o=>esc(o.n)).join(' / ')}</td>`:''}</tr>`).join('')}</tbody></table></div>`;
 }
 function gridMorning(ms){
-  const head=`<thead><tr><th class="d" rowspan="2">Date</th><th class="grp gs" colspan="2" style="${cv('mc')}">Morning call</th><th class="grp gs" style="${cv('tr')}">Trauma O.T.</th><th class="grp gs" colspan="3" style="${cv('sb')}">Standby &amp; Help</th></tr><tr><th class="gs">Junior</th><th>Senior</th><th class="gs">Pair</th><th class="gs">1</th><th>2</th><th>3</th></tr></thead>`;
+  const sc=ms.some(x=>x.mo[4]);
+  const head=`<thead><tr><th class="d" rowspan="2">Date</th><th class="grp gs" colspan="2" style="${cv('mc')}">Morning call</th><th class="grp gs" style="${cv('tr')}">Trauma O.T.</th><th class="grp gs" colspan="3" style="${cv('sb')}">Standby &amp; Help</th>${sc?`<th class="grp gs" style="${cv('sc')}">SCD clinic</th>`:''}</tr><tr><th class="gs">Junior</th><th>Senior</th><th class="gs">Pair</th><th class="gs">1</th><th>2</th><th>3</th>${sc?'<th class="gs"></th>':''}</tr></thead>`;
   const td=(n,g,iso,i,k)=>n?`<td class="${g}n${seesLeave()&&isPerson(n)&&leaveOf(n,iso).length?' lv':''}">${editable(i,k,n,esc(n==='ROTATOR'?'ROTATOR ?':canon(n)))}</td>`:`<td class="${g}"></td>`;
-  return `<div class="tablewrap"><table class="rota">${head}<tbody>${ms.map(x=>{const [j,s,t,sb]=x.mo;return x.we?`<tr class="we"><td class="d">${String(x.dd).padStart(2,'0')} ${DOW[x.dow]}</td><td class="gs" colspan="6" style="text-align:left;color:var(--faint)">No morning duties</td></tr>`:`<tr class="${x.i===todayIdx&&inRange?'today':''}"><td class="d">${String(x.dd).padStart(2,'0')} ${DOW[x.dow]}</td>${td(j,'gs ',x.d,x.i,'mcj')}${td(s,'',x.d,x.i,'mcs')}<td class="gs n">${t.map(n=>editable(x.i,'tr',n,esc(canon(n)))).join(' / ')}</td>${td(sb[0],'gs ',x.d,x.i,'sb')}${td(sb[1],'',x.d,x.i,'sb')}${td(sb[2],'',x.d,x.i,'sb')}</tr>`}).join('')}</tbody></table></div>`;
+  return `<div class="tablewrap"><table class="rota">${head}<tbody>${ms.map(x=>{const [j,s,t,sb]=x.mo;return x.we?`<tr class="we"><td class="d">${String(x.dd).padStart(2,'0')} ${DOW[x.dow]}</td><td class="gs" colspan="${sc?7:6}" style="text-align:left;color:var(--faint)">No morning duties</td></tr>`:`<tr class="${x.i===todayIdx&&inRange?'today':''}"><td class="d">${String(x.dd).padStart(2,'0')} ${DOW[x.dow]}</td>${td(j,'gs ',x.d,x.i,'mcj')}${td(s,'',x.d,x.i,'mcs')}<td class="gs n">${t.map(n=>editable(x.i,'tr',n,esc(canon(n)))).join(' / ')}</td>${td(sb[0],'gs ',x.d,x.i,'sb')}${td(sb[1],'',x.d,x.i,'sb')}${td(sb[2],'',x.d,x.i,'sb')}${sc?td(x.mo[4],'gs ',x.d,x.i,'scd'):''}</tr>`}).join('')}</tbody></table></div>`;
 }
 
 // ---------- Me ----------
@@ -640,11 +663,15 @@ function reqCard(r){
 
 // ---------- Team ----------
 function viewTeam(){
-  const tabs=`<div class="seg"><button aria-pressed="${state.teamTab==='staff'}" data-teamtab="staff">Staff</button><button aria-pressed="${state.teamTab==='firms'}" data-teamtab="firms">Firms</button></div>`;
+  const tabs=`<div class="seg"><button aria-pressed="${state.teamTab==='staff'}" data-teamtab="staff">Staff</button><button aria-pressed="${state.teamTab==='firms'}" data-teamtab="firms">Firms</button><button aria-pressed="${state.teamTab==='dir'}" data-teamtab="dir">Directory</button></div>`;
   const order=['consultant','senior','transitional','junior','rotator','intern'];
   let body;
-  if(state.teamTab==='firms'){
-    body=`<p class="note" style="margin:0 0 10px">Firms come from the Firm column of the Staff tab.</p><div class="daylist wide">${DEMO.firms.map(f=>{const sub=STAFF[f.lead]?.sub;return `<div class="card firm"><header><span class="ic">${SUBICON[sub]||SUBICON.gen}</span><div><b>${esc(f.lead)}</b><div class="note">${esc(STAFF[f.lead]?.full||(sub?SUBS.find(x=>x[0]===sub)[1]:'Consultant'))} · ${f.members.length} doctors</div></div></header><div class="people">${f.members.map(m=>`<button class="chip" data-person="${esc(m)}">${esc(m)}<span class="g">${GRADE[STAFF[m]?.g]||''}</span></button>`).join('')}</div></div>`}).join('')}</div>`;
+  if(state.teamTab==='dir'){body=directoryView()}
+  else if(state.teamTab==='firms'){
+    const fv=state.firmView||'firms';
+    const fseg=`<div class="seg" style="margin-bottom:10px"><button aria-pressed="${fv==='firms'}" data-firmview="firms">Firms</button><button aria-pressed="${fv==='assign'}" data-firmview="assign">Firm assignments</button></div>`;
+    body=fv==='assign'?`${fseg}<p class="note" style="margin:0 0 10px">Which days each consultant has clinic and theatre.</p>${firmAssignments()}`
+     :`${fseg}<p class="note" style="margin:0 0 10px">Firms come from the Firm column of the Staff tab.</p><div class="daylist wide">${DEMO.firms.map(f=>{const sub=STAFF[f.lead]?.sub;return `<div class="card firm"><header><span class="ic">${SUBICON[sub]||SUBICON.gen}</span><div><b>${esc(f.lead)}</b><div class="note">${esc(STAFF[f.lead]?.full||(sub?SUBS.find(x=>x[0]===sub)[1]:'Consultant'))} · ${f.members.length} doctors</div></div></header><div class="people">${f.members.map(m=>`<button class="chip" data-person="${esc(m)}">${esc(m)}<span class="g">${GRADE[STAFF[m]?.g]||''}</span></button>`).join('')}${internsOfFirm(f.lead,TODAY).map(p=>`${STAFF[p.n]?`<button class="chip" data-person="${esc(p.n)}">`:`<button class="chip" data-intern="${esc(p.n)}">`}${esc(p.n)}<span class="g" style="background:var(--d-it-s);color:var(--d-it)">INT ${+p.a.slice(8)}–${+p.b.slice(8)} ${MON[+p.b.slice(5,7)-1]}</span></button>`).join('')}</div></div>`}).join('')}</div>`;
   }else{
     const q=state.q.trim().toUpperCase();
     const rowsHtml=order.map(g=>{const ppl=DEMO.staff.filter(s=>s.status!=='inactive'&&s.g===g&&(!q||s.n.includes(q)||(s.full||'').toUpperCase().includes(q)));if(!ppl.length)return '';
@@ -670,7 +697,7 @@ function adminAlerts(){
 const METRICS=[
   ['oc','All on-calls',d=>d.rota==='oc'],['we','Fri / Sat on-calls',d=>d.rota==='oc'&&days[d.i].we],
   ['tl','Team Leader',d=>d.k==='tl'],['ot','OT',d=>d.k==='ot'],['ae','A&E',d=>d.k==='ae'],['wards','Wards',d=>d.k==='wards'],
-  ['mo','All morning duties',d=>d.rota==='mo'],['mc','Morning call',d=>d.k==='mcj'||d.k==='mcs'],['tr','Trauma O.T.',d=>d.k==='tr'],['sb','Standby',d=>d.k==='sb'],
+  ['mo','All morning duties',d=>d.rota==='mo'],['mc','Morning call',d=>d.k==='mcj'||d.k==='mcs'],['tr','Trauma O.T.',d=>d.k==='tr'],['sb','Standby',d=>d.k==='sb'],['scd','SCD clinic',d=>d.k==='scd'],
   ['cons','Consultant on-call days',d=>d.k==='cons']];
 const GROUPS=[['senior','Seniors',['senior','transitional']],['junior','Juniors',['junior']],['rotator','Rotators',['rotator']],['intern','Interns',['intern']],['consultant','Consultants',['consultant']]];
 function inPeriod(d){return state.wMonth==='all'||days[d.i].d.startsWith(state.wMonth)}
@@ -750,6 +777,7 @@ function staffSheet(n){
     <div class="field"><label for="sf_full">Full name (optional)</label><input id="sf_full" value="${esc(s.full||'')}" autocomplete="off"></div>
     <div class="field"><label for="sf_g">Grade</label><select id="sf_g">${['consultant','senior','junior','rotator','intern'].map(g=>`<option value="${g}"${(s.g==='transitional'?'senior':s.g)===g?' selected':''}>${GRADE_NAME[g]}</option>`).join('')}</select></div>
     <div class="field"><label for="sf_firm">Firm</label><select id="sf_firm"><option value="">No firm</option>${DEMO.firms.map(f=>`<option value="${esc(f.lead)}"${firm&&firm.lead===f.lead&&s.g!=='consultant'?' selected':''}>${esc(f.lead)}</option>`).join('')}</select></div>
+    <div class="field"><label for="sf_ph">Phone (8 digits)</label><input id="sf_ph" type="tel" inputmode="tel" value="${esc(n?phoneOf(n):'')}" placeholder="e.g. 3XXXXXXX" autocomplete="off"></div>
     <div class="field"><label for="sf_al">Other spellings used in the Sheet (comma-separated)</label><input id="sf_al" value="${esc(als.join(', '))}" placeholder="e.g. K.BADER, BADER" autocomplete="off"></div>
     <p class="note" id="sf_err" hidden style="color:var(--alert);margin:0"></p>
     ${n?`<div class="card" style="display:flex;flex-direction:column;gap:10px"><b>Same person as someone else?</b><span class="note">Moves all duties, leave and spellings from the other record onto ${esc(n)}.</span>
@@ -767,7 +795,7 @@ function adminSheet(){
   const months=[...new Set(days.map(d=>d.d.slice(0,7)))].map(m=>`${MONL[+m.slice(5)-1]} ${m.slice(0,4)}`);
   const names=days.reduce((n,x)=>n+x.cells.length,0);
   const when=DEMO.at?new Date(DEMO.at).toLocaleString('en-GB',{timeZone:'Asia/Bahrain',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
-  const WHY={weekday_mismatch:'Weekday does not match the date',multiple_names:'Two names in one cell',trauma_not_a_pair:'Trauma O.T. is not a pair',leave_unreadable:'Leave entry not understood',column_missing:'Column not found',duplicate_month:'Two tabs for the same month',no_oncall_tab:'Morning tab without an on-call tab',empty_month:'Month not shown yet',unreadable:'Tab not understood'};
+  const WHY={weekday_mismatch:'Weekday does not match the date',multiple_names:'Two names in one cell',trauma_not_a_pair:'Trauma O.T. is not a pair',leave_unreadable:'Leave entry not understood',column_missing:'Column not found',duplicate_month:'Two tabs for the same month',no_oncall_tab:'Morning tab without an on-call tab',empty_month:'Month not shown yet',title_month:'Title month differs from the dates',unreadable:'Tab not understood'};
   return `<p class="note" style="margin-top:0">The app reads the Google Sheet directly. Edits in the Sheet show in the app within about a minute (people see them next time they open the app).</p>
   <div class="card" style="display:flex;flex-direction:column;gap:10px">
     ${state.sheetUrl?`<a class="btn primary block" href="${esc(state.sheetUrl)}" target="_blank" rel="noopener">Open the Google Sheet</a>`:''}
@@ -798,15 +826,16 @@ function viewAdmin(){
 function openSheet(html){document.getElementById('sheetRoot').innerHTML=`<div class="scrim" data-close></div><div class="sheet" role="dialog" aria-modal="true"><div class="handle"></div>${html}</div>`;document.body.style.overflow='hidden'}
 function closeSheet(){document.getElementById('sheetRoot').innerHTML='';document.body.style.overflow=''}
 function personSheet(n){
-  const st=STAFF[n],list=myDuties(n),firm=FIRM_OF[n],next=list.filter(d=>d.i>=todayIdx).slice(0,6);
-  const firmTxt=st.g==='consultant'?(firm?`Leads a firm of ${firm.members.length}`:''):(firm?`Firm: ${esc(firm.lead)}`:'No firm');
-  openSheet(`<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div><h3>${esc(n)}</h3><div class="sub">${st.full?esc(st.full)+' · ':''}${GRADE_NAME[st.g]}${st.sub?' · '+SUBS.find(x=>x[0]===st.sub)[1]:''} · ${firmTxt}</div></div><button class="iconbtn" data-close aria-label="Close">${NAV.close}</button></div>
-  <div class="section" style="margin-top:16px"><h2>Next duties</h2><div class="list">${next.map(d=>`<button class="item" style="${cv(DUTY[d.k].c)}" data-goto="${d.i}"><span class="when"><b>${days[d.i].dd}</b>${DOW[days[d.i].dow]}</span><span class="what"><b>${ownLabel(d.k,n)}</b><small>${MON[days[d.i].m-1]}${d.detail?' · '+esc(d.detail):''}</small></span>${tag(d.k)}</button>`).join('')||'<p class="none">None scheduled.</p>'}</div></div>
-  <p class="note">Contact details are private and appear only when the person chooses to share them.</p>`);
+  const st=STAFF[n]||{g:'intern'},firm=FIRM_OF[n];
+  const isup=(DEMO.internSup||[]).find(p=>p.n===canon(n)&&p.a<=TODAY&&TODAY<=p.b);
+  const firmTxt=isup?`With ${esc(isup.dr)}’s firm (${+isup.a.slice(8)}–${+isup.b.slice(8)} ${MON[+isup.b.slice(5,7)-1]})`:st.g==='consultant'?(firm?`Leads a firm of ${firm.members.length}`:''):(firm?`Firm: ${esc(firm.lead)}`:'No firm');
+  openSheet(`<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div><h3>${esc(n)}</h3><div class="sub">${st.full?esc(st.full)+' · ':''}${GRADE_NAME[st.g]||''}${st.sub?' · '+SUBS.find(x=>x[0]===st.sub)[1]:''}${firmTxt?' · '+firmTxt:''}</div></div><button class="iconbtn" data-close aria-label="Close">${NAV.close}</button></div>
+  <div class="section" style="margin-top:16px">${phoneBlock(n)}</div>
+  ${st.g==='consultant'?`<div class="section" style="margin-top:16px"><h2>Clinic &amp; theatre days</h2>${clinicLines(clinicOf(n))}</div>`:''}`);
 }
 // Swap: 1) pick the colleague (All / Consultants / Seniors / Juniors + search), 2) pick exactly which of their duties you take.
 const SWAP_GROUPS=[['all','All',null],['cons','Consultants',['consultant']],['sen','Seniors',['senior','transitional']],['jun','Juniors',['junior']]];
-const rotaOf=k=>['mcj','mcs','tr','sb'].includes(k)?'mo':'oc';
+const rotaOf=k=>['mcj','mcs','tr','sb','scd'].includes(k)?'mo':'oc';
 function swapSheet(i,k){
   const g=STAFF[state.me].g,grp=g==='consultant'?'cons':['senior','transitional'].includes(g)?'sen':g==='junior'?'jun':'all';
   window._swap={i,k,kind:'exchange',to:null,back:null,grp,q:''};
@@ -874,13 +903,13 @@ function teamRows(i,rota){
     const cons=SUBS.map(([k,lab],c)=>oc[c]?row('cons',c===0?'General · on call':lab,[oc[c]]):'').join('');
     const none=SUBS.filter((x,c)=>c>0&&!oc[c]).map(x=>x[1]);
     return `${cons}${!oc[0]?'<div class="alert bad"><span class="dot"></span><div><b>No General consultant</b> on the rota</div></div>':''}${none.length?`<p class="note" style="margin:2px 0 6px">Not covered: ${none.join(', ')}</p>`:''}
-      ${row('tl','Team Leader',[oc[7]])}${row('ot','Operation Theatre',[oc[8],oc[9]])}${row('wards','Wards',[oc[10]])}${row('ae','A&E',oc.slice(11,15))}${row('interns','Interns / Rotators',[oc[15]])}`;
+      ${row('tl','Team Leader',[oc[7]])}${row('ot','Operation Theatre',[oc[8],oc[9]])}${row('wards','Wards',[oc[10]])}${row('ae','A&E',oc.slice(11,15))}${row('interns','Rotators',[oc[15]])}${internRow(x)}`;
   }
   if(x.dow>4)return '<p class="none">No morning duties on Fridays and Saturdays.</p>';
-  return `${row('mcj','Junior morning call',[j])}${row('mcs','Senior morning call',[s])}${t.length?row('tr','Trauma O.T.',t):''}${row('sb','Standby & Help',sb)}`;
+  return `${row('mcj','Junior morning call',[j])}${row('mcs','Senior morning call',[s])}${t.length?row('tr','Trauma O.T.',t):''}${row('sb','Standby & Help',sb)}${row('scd','SCD clinic',[x.mo[4]])}`;
 }
 function dutySheet(i,k){
-  const rota=['mcj','mcs','tr','sb'].includes(k)?'mo':'oc',x=days[i];
+  const rota=['mcj','mcs','tr','sb','scd'].includes(k)?'mo':'oc',x=days[i];
   const canSwap=state.me&&i>=todayIdx&&myDuties(state.me).some(d=>d.i===i&&d.k===k);
   openSheet(`<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div><h3>${rota==='oc'?'On-call team':'Morning team'} · ${fmtLong(i)}</h3>
     <div class="sub">${rota==='oc'?`Coverage: ${coverage(x.d)}`:`Morning of ${fmtLong(i)}`} · your duty: ${DUTY[k].label}</div></div><button class="iconbtn" data-close aria-label="Close">${NAV.close}</button></div>
@@ -889,7 +918,7 @@ function dutySheet(i,k){
 }
 
 // ---------- On-call resources ----------
-const RES_TABS=[['trauma','Trauma allocation'],['dpp','DPP']];
+const RES_TABS=[['trauma','Trauma allocation'],['dpp','DPP'],['prices','Prices']];
 // Department rule (Yusuf, 31 Oct 2026): "if subspeciality is not covered on a day, it goes to the general on-call".
 // Set a subspecialty to false to stop the fallback for it (the case then shows "Please verify").
 const FALLBACK={foot:true,upper:true,spine:true,peds:true,pelvis:true,hipknee:true};
@@ -1003,8 +1032,8 @@ function docView(id){
 function viewResources(){
   const tab=state.resTab||sess('orthoResTab')||'trauma';
   const seg=`<div class="seg">${RES_TABS.map(([k,l])=>`<button aria-pressed="${tab===k||(tab==='tpdf'&&k==='trauma')||(tab==='dpdf'&&k==='dpp')}" data-restab="${k}">${l}</button>`).join('')}</div>`;
-  const body=tab==='dpp'?dppTextView():tab==='dpdf'?`<button class="btn" data-restab="dpp" style="margin-bottom:10px">‹ Back to the DPP</button>${docView('dpp')}`:tab==='tpdf'?`<button class="btn" data-restab="trauma" style="margin-bottom:10px">‹ Back to the allocation guide</button>${docView('trauma')}`:traumaView();
-  return `${topbar('On-call resources',tab==='dpp'||tab==='dpdf'?'DPP':'Trauma case allocation',seg)}${body}`;
+  const body=tab==='prices'?pricesView():tab==='dpp'?dppTextView():tab==='dpdf'?`<button class="btn" data-restab="dpp" style="margin-bottom:10px">‹ Back to the DPP</button>${docView('dpp')}`:tab==='tpdf'?`<button class="btn" data-restab="trauma" style="margin-bottom:10px">‹ Back to the allocation guide</button>${docView('trauma')}`:traumaView();
+  return `${topbar('On-call resources',tab==='prices'?'Prices':tab==='dpp'||tab==='dpdf'?'DPP':'Trauma case allocation',seg)}${body}`;
 }
 
 // PDF viewer (pdf.js, loaded only when a document is opened)
@@ -1172,6 +1201,140 @@ async function dppDownload(btn){
   catch(e){toast(esc(e.message||String(e)),true)}finally{btn.disabled=false}
 }
 
+
+// ---------- Interns rota (a separate monthly tab, e.g. "Interns NOV 2026") ----------
+function internChip(o){return STAFF[canon(o.n)]?chip(o.n):`<button class="chip" data-intern="${esc(o.n)}">${esc(o.n)}</button>`}
+function internRow(x){
+  if(!x.hasIn)return '';
+  const l=x.it||[];
+  return `<div class="duty" style="${cv('it')}">${tag('intern')}<div><div class="lbl">Intern</div><div class="people">${l.length?l.map(internChip).join(''):`<span class="none">${x.we?'No intern on Fridays and Saturdays.':'No intern on the interns rota.'}</span>`}</div>${l.some(o=>o.dr)?`<div class="note" style="margin-top:6px">${l.filter(o=>o.dr).map(o=>l.length>1?`${esc(o.n)} · with ${esc(o.dr)}’s firm`:`With ${esc(o.dr)}’s firm`).join('<br>')}</div>`:''}</div></div>`;
+}
+
+// ---------- Consultant clinic & theatre days ----------
+// From the Daily Assignment sheet (Apr–Sep 2026). Ward rounds are left out on purpose.
+// Changes since: Dr Osama's fracture clinic moved from Thursday to Wednesday (Yusuf, 27 Nov 2026).
+// re: matched against the consultant's rota name + full name on the Staff tab. Days: 0 Sun … 4 Thu.
+const CLIN_T={FC:['Fracture clinic','ae'],OC:['Ortho clinic','wd'],GC:['General clinic','wd'],PC:['Paediatric clinic','tl'],PO:['Paediatric / ortho clinic','wd'],OT:['Theatre','ot']};
+const CLINIC_DAYS=[
+ {name:'Dr. Tariq El Khaleefa',re:/TARIQ|KHALEE?FA|KHALIFA/,w:{0:[['FC']],1:[['OT']],4:[['OC']]}},
+ {name:'Dr. Mohamed Hussain',re:/HUSSAIN/,w:{0:[['OT']],1:[['OC']],4:[['FC']]}},
+ {name:'Dr. Fatima Nasser',re:/^FATIMA\b(?!\.)|FATMA|NASSER/,w:{0:[['FC']],1:[['PO']],2:[['OT']]}},
+ {name:'Dr. Ali Ridha',re:/RIDHA|REDHA|\bREDA\b|RIDA\b/,w:{1:[['OT']],2:[['OC']],3:[['FC']],4:[['OT']]}},
+ {name:'Dr. Hasan Aradi',re:/^HASAN\b|HASAN ALI|ARADI/,w:{1:[['FC']],3:[['OT']],4:[['OC']]}},
+ {name:'Dr. Ahmed',re:/SALEH|SAEED/,w:{1:[['OT']],2:[['FC']],3:[['OC']],4:[['OT','last Thursday of the month','lastThu']]}},
+ {name:'Dr. Illias G. Mataragkas',re:/ILL?IAS|MATARAG/,w:{0:[['OT']],1:[['FC']],2:[['OC']],4:[['OT']]}},
+ {name:'Dr. Ali Zainaldin',re:/ZAIN/,w:{0:[['OC']],2:[['OT']],3:[['OT','last Wednesday of the month','lastWed']],4:[['FC']]}},
+ {name:'Dr. Osama AlMarzooq',re:/OSAMA|MARZOO|MARZOU/,w:{0:[['FC']],2:[['GC']],3:[['OT']]}}];
+const CLIN_OF={};
+DEMO.staff.filter(s=>s.g==='consultant'&&s.status!=='inactive').forEach(s=>{const e=CLINIC_DAYS.find(e=>e.re.test(`${s.n} ${(s.full||'').toUpperCase()}`)&&!Object.values(CLIN_OF).includes(e));if(e){CLIN_OF[s.n]=e;e.rota=e.rota||s.n}});
+const clinicOf=n=>CLIN_OF[canon(n)]||null;
+// Interns are attached to a firm for two weeks at a time (interns rota tab). Match "Dr Ali Zain" to the firm lead.
+function internsOfFirm(lead,iso){const e=clinicOf(lead),L=up(lead).replace(/[^A-Z]/g,'');
+  return (DEMO.internSup||[]).filter(p=>p.a<=iso&&iso<=p.b&&(()=>{const d=up(p.dr).replace(/^DR\.?\s*/,'');return (e&&e.re.test(d))||d.replace(/[^A-Z]/g,'')===L})())}
+const isLastWeekday=iso=>addDays(iso,7).slice(5,7)!==iso.slice(5,7);
+const clinOn=(e,iso)=>(e.w[dowOf(iso)]||[]).filter(x=>!x[2]||isLastWeekday(iso));
+// One consultant's week in two coloured lines: clinic (blue) and theatre (green).
+const CLIN_IC=S('<path d="M6 3v5a4 4 0 0 0 8 0V3"/><path d="M4 3h4M12 3h4"/><path d="M10 12v3a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/>');
+const OT_IC=S('<path d="M3 21 14.5 9.5"/><path d="M14.5 9.5 19 5a2.1 2.1 0 0 1 3 3l-4.5 4.5z"/><path d="M8 16l-2-2"/>');
+function clinicLines(e){
+  if(!e)return `<p class="note" style="margin:0">No clinic or theatre days on file.</p>`;
+  const cl=[],ot=[];
+  [0,1,2,3,4].forEach(d=>(e.w[d]||[]).forEach(x=>{if(x[0]==='OT')ot.push(x[2]?`Last ${DOWL[d]} of the month`:DOWL[d]);else cl.push(`${DOWL[d]} · ${CLIN_T[x[0]][0].toLowerCase()}`)}));
+  const blk=(k,ic,label,list)=>`<div class="cline" style="${cv(k)}"><span class="cic">${ic}</span><div><div class="clab">${label}</div>${list.length?list.map(x=>`<div class="cday">${esc(x)}</div>`).join(''):'<div class="none">—</div>'}</div></div>`;
+  return blk('wd',CLIN_IC,'Clinic',cl)+blk('ot',OT_IC,'Theatre',ot);
+}
+function firmAssignments(){
+  const leads=DEMO.firms.map(f=>f.lead);
+  const cards=leads.map(n=>[n,clinicOf(n)]);
+  CLINIC_DAYS.filter(e=>!e.rota||!leads.includes(e.rota)).forEach(e=>cards.push([e.rota||e.name,e]));
+  return `<div class="daylist wide">${cards.map(([n,e])=>`<div class="card" style="display:flex;flex-direction:column;gap:8px"><div><b>${esc(n)}</b>${e&&e.name!==n?` <span class="note">${esc(e.name)}</span>`:''}</div>${clinicLines(e)}</div>`).join('')}</div>`;
+}
+
+// ---------- Prices (2026 price list for non-resident patients; prices.json next to index.html) ----------
+let PRICES=null,pricesErr='',pricesP=null;
+const PR_QUICK=['Femur','Hip','Knee','Tibia','Ankle','Foot','Shoulder','Humerus','Elbow','Forearm','Wrist','Hand','Spine','Pelvis','Cast','MRI','CT'];
+const PR_GROUPS=[['ortho','Ortho'],['Radiology','Radiology'],['Surgical operations','Surgery'],['Laboratory','Lab'],['all','All']];
+const ORTHO_SP=new Set(['Bone, joint and muscle','Joint reconstructions','Joint replacements','Back, neck and spine','ORTHOPEDIC','Pain management','Prosthetics','Physiotherapy','Consultation','Emergency Room','Others','Private Room']);
+const ORTHO_X=/SHOULDER|HUMERUS|ELBOW|FOREARM|WRIST|HAND|FINGER|THUMB|SCAPHOID|CLAVICLE|ACROMIO|SCAPULA|PELVIS|HIP|FEMUR|KNEE|TIBIA|FIBULA|ANKLE|FOOT|TOE|CALCANE|SPINE|SACRUM|COCCYX|CERVICAL|LUMBAR|THORACIC|SKELETAL|LIMB|BONE|PATELLA|SACROILIAC/;
+const modality=n=>/\bCT\b/.test(n)?'CT':/\bMRI?\b/.test(n)?'MRI':/ULTRASOUND|DOPPLER|DUPLEX/.test(n)?'US':/ANGIO|EMBOL|BIOPS|ASPIRAT|DRAINAGE|FILTER|\bLINE\b|GRAM\b|PERFUSION|TLD|UPLOAD|NUCLEAR|BONE SCAN|DEXA|DENSITOM|MAMMO|FLUORO|INJECTION|STENT|PLASTY|CATHETER|SCAN/.test(n)?'':'X-ray';
+const PR_SYN={xray:'x-ray',xr:'x-ray',lt:'left',rt:'right',us:'ultrasound',usg:'ultrasound',pop:'plaster',tka:'replacement knee',tkr:'replacement knee',thr:'replacement hip',tha:'replacement hip',orif:'internal fixation',acl:'cruciate',bk:'below knee',ak:'above knee',be:'below elbow',ae:'above elbow'};
+function loadPrices(){
+  if(PRICES||pricesP)return;
+  pricesP=fetch('prices.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>{
+    PRICES=j.items.map(o=>{const up=o.n.toUpperCase(),mod=o.g==='Radiology'?modality(up):'';
+      return {...o,mod,o:ORTHO_SP.has(o.sp)||(o.g==='Radiology'&&ORTHO_X.test(up))||o.g==='Prosthetics & orthotics',
+        h:(o.n+' '+o.sp+' '+o.se+' '+o.c+' '+o.s+' '+(mod==='X-ray'?'x-ray':mod)).toLowerCase().replace(/x[\s-]?ray/g,'x-ray')}});
+    pricesP=null;if(route()==='resources')render()})
+  .catch(e=>{pricesErr='The price list could not load ('+String(e.message||e)+'). Check your internet connection.';pricesP=null;if(route()==='resources')render()});
+}
+const bd=v=>v==null?'':typeof v==='number'?'BD '+(Number.isInteger(v)?v:v.toFixed(3)):String(v);
+function priceResults(){
+  const raw=(state.prq||'').toLowerCase().replace(/x[\s-]?ray/g,'x-ray').trim(),g=state.prg||'ortho';
+  let L=PRICES.filter(o=>g==='all'||(g==='ortho'?o.o:o.g===g));
+  if(!raw)return `<p class="note" style="margin:4px 2px">${L.length} items. Type what the patient needs, e.g. “x-ray humerus”, “knee replacement”, “scaphoid cast”, “MRI knee”.</p>`;
+  const toks=raw.split(/\s+/).map(t=>PR_SYN[t]||t).join(' ').split(/\s+/);
+  L=L.filter(o=>toks.every(t=>o.h.includes(t)));const n=L.length;L=L.slice(0,80);
+  if(!n)return `<div class="card"><b>Nothing found for “${esc(state.prq)}”.</b><p class="note" style="margin:6px 0 0">Try fewer words, or switch to All.</p></div>`;
+  return `<p class="note" style="margin:4px 2px">${n} match${n===1?'':'es'}${n>80?' · showing the first 80, add a word to narrow':''}</p><div class="card" style="padding:2px 14px">${L.map(o=>{
+    const surg=o.g==='Surgical operations';
+    const fee=surg?[o.d!=null?`<div>${esc(bd(o.d))}<small>Day case</small></div>`:'',o.i!=null?`<div>${esc(bd(o.i))}<small>Inpatient</small></div>`:''].join(''):esc(bd(o.f));
+    const txt=`${o.n} — ${surg?[o.d!=null?'day case '+bd(o.d):'',o.i!=null?'inpatient '+bd(o.i):''].filter(Boolean).join(', '):bd(o.f)}`;
+    const cd=(lab,v)=>v&&v!=='-'?`<span class="pcode"><small>${lab}</small>${esc(v)}</span>`:'';
+    const codes=o.loinc?cd('LOINC',o.c)+cd('Service code',o.s):cd('ACHI code',o.c)+cd('Service code',o.s);
+    const ctxt=[o.c&&o.c!=='-'?(o.loinc?'LOINC ':'ACHI ')+o.c:'',o.s&&o.s!=='-'?'Service code '+o.s:''].filter(Boolean).join(' · ');
+    const txt2=txt+(ctxt?` (${ctxt})`:'');
+    return `<div class="prow2"><div><div class="pn">${o.mod?`<span class="mod">${o.mod}</span> `:''}${esc(o.n)}</div><div class="pcodes">${codes||'<span class="note">No code listed</span>'}</div><div class="pm">${esc(o.sp)}<button class="btn" style="min-height:30px;padding:2px 10px;font-size:12px" data-pcopy="${esc(txt2)}">Copy</button></div></div><div class="fee">${fee}</div></div>`}).join('')}</div>`;
+}
+function pricesView(){
+  if(!PRICES){loadPrices();return pricesErr?`<div class="alert bad"><span class="dot"></span><div>${esc(pricesErr)} <button class="btn" data-pretry style="margin-top:6px;min-height:34px;padding:4px 12px">Try again</button></div></div>`:'<div class="boot" style="margin-top:8vh"><div class="spin"></div><p class="note">Loading the price list…</p></div>'}
+  const g=state.prg||'ortho';
+  return `<div class="section" style="margin-top:6px;gap:8px">
+    <input class="search" id="prq" type="search" placeholder="Search: x-ray humerus, ORIF ankle, below knee cast, MRI knee…" value="${esc(state.prq||'')}" autocomplete="off" aria-label="Search prices">
+    <div class="chips" role="group" aria-label="Common">${PR_QUICK.map(q=>`<button class="fchip" aria-pressed="${(state.prq||'').toLowerCase()===q.toLowerCase()}" data-prq="${esc(q)}">${esc(q)}</button>`).join('')}</div>
+    <div class="chips" role="group" aria-label="Show">${PR_GROUPS.map(([k,l])=>`<button class="fchip" aria-pressed="${g===k}" data-prg="${k}">${l}</button>`).join('')}</div></div>
+  <div id="prres">${priceResults()}</div>
+  <p class="note" style="margin-top:12px">Fees in BD from the 2026 price list for non-resident patients. Consultation fees do not include lab tests, radiology or medications. “Ortho” shows orthopaedic X-rays, scans, plaster, prosthetics, physiotherapy and bone/joint/spine operations.</p>`;
+}
+
+
+// ---------- Phone directory ----------
+// Numbers live in the "Phone" column (G) of the Staff tab and in the interns rota tabs.
+// Loaded separately from the rota data when the app opens (no code needed), and kept on the phone.
+let PH=store.get('phones',null);
+const phoneOf=n=>PH&&PH.map?(PH.map[canon(n)]||PH.map[n]||''):'';
+const telNum=p=>{const d=String(p).replace(/[^\d+]/g,'');return /^\d{8}$/.test(d)?'+973'+d:d};
+const PHONE_IC=S('<path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>');
+function unlockCard(){return phonesErr?`<div class="card"><b>Phone numbers could not load.</b><p class="note" style="margin:6px 0 0">${esc(phonesErr)}</p><button class="btn" data-phretry style="margin-top:8px">Try again</button></div>`:'<div class="card note">Loading phone numbers…</div>'}
+function phoneBlock(n){
+  if(!PH)return unlockCard();
+  const p=phoneOf(n);
+  if(!p)return `<div class="card note">No phone number on file for ${esc(n)}. Coordinators add it in the Phone column of the Staff tab.</div>`;
+  return `<div class="card" style="display:flex;flex-direction:column;gap:10px"><div class="eyebrow">Phone</div><div style="font:600 24px var(--f-mono);letter-spacing:.02em">${esc(p)}</div>
+    <a class="btn primary block" href="tel:${esc(telNum(p))}">${PHONE_IC} Call ${esc(n)}</a></div>`;
+}
+// Numbers load in the background when the app opens; the last copy is kept on the phone for offline use.
+let phonesErr='';
+function refreshPhones(){
+  if(DEMO.demoPhones){PH={map:DEMO.demoPhones,at:Date.now()};return}
+  phonesErr='';
+  apiGet({action:'phones'}).then(r=>{PH={map:r.phones||{},at:Date.now()};store.set('phones',PH);rerenderPhones()})
+    .catch(e=>{if(!PH){phonesErr=String(e.message||e);rerenderPhones()}});
+}
+function rerenderPhones(){const h=document.querySelector('.sheet h3');if(h&&document.querySelector('.sheet')){if(STAFF[h.textContent]||PH)personSheet(h.textContent)}else if(route()==='team'&&state.teamTab==='dir')render()}
+function directoryView(){
+  if(!PH)return unlockCard();
+  const q=(state.dirq||'').trim().toUpperCase();
+  const order=[['consultant','Consultants'],['senior','Seniors'],['transitional','Seniors (R4)'],['junior','Juniors'],['rotator','Rotators'],['intern','Interns']];
+  const known=new Set(DEMO.staff.map(s=>s.n));
+  const people=DEMO.staff.filter(s=>s.status!=='inactive'&&s.status!=='unknown').map(s=>({n:s.n,g:s.g,full:s.full||''}));
+  Object.keys(PH.map).filter(n=>!known.has(n)&&!known.has(canon(n))).forEach(n=>people.push({n,g:'intern',full:''}));
+  const match=x=>!q||x.n.includes(q)||x.full.toUpperCase().includes(q)||phoneOf(x.n).replace(/\D/g,'').includes(q.replace(/\D/g,'')||'§');
+  const row=x=>{const p=phoneOf(x.n);return `<div class="prow"><div style="min-width:0"><b>${esc(x.n)}</b>${x.full?` <span class="note">${esc(x.full)}</span>`:''}<div class="mono note">${p?esc(p):'No number'}</div></div>${p?`<a class="iconbtn" href="tel:${esc(telNum(p))}" aria-label="Call ${esc(x.n)}" style="background:var(--accent);border-color:var(--accent);color:var(--accent-fg)">${PHONE_IC}</a>`:''}</div>`};
+  const html=order.map(([g,l])=>{const L=people.filter(x=>x.g===g&&match(x)).sort((a,b)=>a.n.localeCompare(b.n));return L.length?`<div class="section"><h2>${l} · ${L.length}</h2><div class="card" style="padding:4px 14px">${L.map(row).join('')}</div></div>`:''}).join('');
+  return `<input class="search" id="dirq" type="search" placeholder="Search a name or number" value="${esc(state.dirq||'')}" autocomplete="off" aria-label="Search the directory"><div id="dirres">${html||'<p class="none">No one matches.</p>'}</div>
+  <p class="note" style="margin-top:12px">Numbers come from the Phone column of the Staff tab (interns from the interns rota). Tell a coordinator if a number is missing or wrong.</p>`;
+}
+
 // ---------- shell ----------
 const VIEWS=[['today','Today'],['rota','Rota'],['me','Me'],['resources','Resources'],['team','Team'],['admin','Admin']];
 const route=()=>{const h=location.hash.slice(1);return VIEWS.some(v=>v[0]===h)?h:'today'};
@@ -1191,6 +1354,7 @@ document.addEventListener('click',e=>{
   const t=e.target;
   if(t.closest('[data-close]')){closeSheet();return}
   const p=t.closest('[data-person]');if(p){personSheet(p.dataset.person);return}
+  const ip=t.closest('[data-intern]');if(ip){personSheet(ip.dataset.intern);return}
   const d=t.closest('[data-date]');if(d){state.date=+d.dataset.date;render();return}
   const go=t.closest('[data-goto]');if(go){const i=+go.dataset.goto;closeSheet();state.date=i;state.month=days[i].d.slice(0,7);if(route()==='today')render();else location.hash='today';window.scrollTo(0,0);return}
   if(t.closest('[data-pickme]')){openSheet(`<div style="display:flex;justify-content:space-between;gap:10px"><h3>Find your name</h3><button class="iconbtn" data-close aria-label="Close">${NAV.close}</button></div><p class="note">No sign-in. Remembered on this phone only.</p>${findName()}`);setTimeout(()=>document.getElementById('nameq')?.focus(),50);return}
@@ -1209,7 +1373,7 @@ document.addEventListener('click',e=>{
     if(!nm){err.textContent='Enter the name as it appears on the rota.';err.hidden=false;return}
     if(taken){err.textContent=`${taken} already belongs to someone else. Use “Same person as…” to merge instead.`;err.hidden=false;return}
     const g=v('sf_g'),prev=old?DEMO.staff.find(x=>x.n===old):null;
-    saveOp({op:'save',old:old||null,s:{n:nm,g:prev&&prev.g==='transitional'&&g==='senior'?'transitional':g,full:v('sf_full')||undefined,status:g==='rotator'?'rotating':'active'},aliases:al,firm:g==='consultant'?undefined:v('sf_firm')});return}
+    saveOp({op:'save',old:old||null,s:{n:nm,g:prev&&prev.g==='transitional'&&g==='senior'?'transitional':g,full:v('sf_full')||undefined,status:g==='rotator'?'rotating':'active'},aliases:al,phone:v('sf_ph')||undefined,firm:g==='consultant'?undefined:v('sf_firm')});return}
   const w=t.closest('[data-w]');if(w){const [k,v]=w.dataset.w.split(':');if(k==='group')state.wGroup=v;if(k==='metric')state.wMetric=v;if(k==='month')state.wMonth=v;render();return}
   const wp=t.closest('[data-wperson]');if(wp){workloadSheet(wp.dataset.wperson);return}
   const uf=t.closest('[data-uf]');if(uf){state.uf=uf.dataset.uf||null;render();return}
@@ -1233,6 +1397,12 @@ document.addEventListener('click',e=>{
     try{navigator.clipboard.writeText(ta.value).then(done,fallback)}catch(err){fallback()}return}
   const ps=t.closest('[data-past]');if(ps){state.past=ps.dataset.past==='1';render();return}
   const tt=t.closest('[data-teamtab]');if(tt){state.teamTab=tt.dataset.teamtab;render();return}
+  if(t.closest('[data-phretry]')){refreshPhones();rerenderPhones();return}
+  const fvb=t.closest('[data-firmview]');if(fvb){state.firmView=fvb.dataset.firmview;render();return}
+  const pg=t.closest('[data-prg]');if(pg){state.prg=pg.dataset.prg;render();const q=document.getElementById('prq');if(q&&state.prq)q.focus();return}
+  const pq2=t.closest('[data-prq]');if(pq2){state.prq=state.prq&&state.prq.toLowerCase()===pq2.dataset.prq.toLowerCase()?'':pq2.dataset.prq;render();return}
+  if(t.closest('[data-pretry]')){pricesErr='';render();return}
+  const pc=t.closest('[data-pcopy]');if(pc){const v=pc.dataset.pcopy;const ok=()=>{pc.textContent='Copied';setTimeout(()=>{pc.textContent='Copy'},1400)};try{navigator.clipboard.writeText(v).then(ok,()=>toast(esc(v)))}catch(err){toast(esc(v))}return}
   const du=t.closest('[data-duty]');if(du){const [i,k]=du.dataset.duty.split('|');dutySheet(+i,k);return}
   const sf=t.closest('[data-swapfrom]');if(sf){const [i,k]=sf.dataset.swapfrom.split('|');swapSheet(+i,k);return}
   const vw=t.closest('[data-view]');if(vw){state.grid=vw.dataset.view==='grid';render();if(!state.grid&&days[state.date].d.startsWith(state.month))scrollToDay(state.date);return}
@@ -1258,9 +1428,9 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 document.addEventListener('change',e=>{if(['lfrom','lto'].includes(e.target.id))updateLeaveClash();if(e.target.id==='lvdate'){state.lvDate=e.target.value;render();return}if(e.target.id==='wsort'){state.wSort=e.target.value;render()}});
-document.addEventListener('input',e=>{if(e.target.id==='tq'){state.tq=e.target.value;const pos=e.target.selectionStart;render();const q=document.getElementById('tq');q.focus();q.setSelectionRange(pos,pos);return}if(e.target.id==='swq'){window._swap.q=e.target.value.trim().toUpperCase();swapList();return}if(e.target.id==='dq'){state.dq=e.target.value;const pos=e.target.selectionStart;render();const q=document.getElementById('dq');q.focus();q.setSelectionRange(pos,pos);return}if(e.target.id==='edq'){const q=e.target.value.trim().toUpperCase();document.querySelectorAll('[data-edto]').forEach(b=>{b.hidden=!!q&&!b.dataset.edto.includes(q)});return}if(e.target.id==='pq'){state.pq=e.target.value;clearTimeout(window._pqT);window._pqT=setTimeout(()=>pdfSearch(state.pq),250);return}if(e.target.id==='sq'){state.sq=e.target.value;const pos=e.target.selectionStart;render();const q=document.getElementById('sq');q.focus();q.setSelectionRange(pos,pos);return}if(e.target.id==='nameq'){document.getElementById('namelist').innerHTML=nameList(e.target.value);return}if(e.target.id==='q'){state.q=e.target.value;const pos=e.target.selectionStart;render();const q=document.getElementById('q');q.focus();q.setSelectionRange(pos,pos)}});
+document.addEventListener('input',e=>{if(e.target.id==='dirq'){state.dirq=e.target.value;const b=document.getElementById('dirres');if(b){const tmp=document.createElement('div');tmp.innerHTML=directoryView();const nb=tmp.querySelector('#dirres');if(nb)b.innerHTML=nb.innerHTML}return}if(e.target.id==='prq'){state.prq=e.target.value;const b=document.getElementById('prres');if(b&&PRICES)b.innerHTML=priceResults();return}if(e.target.id==='tq'){state.tq=e.target.value;const pos=e.target.selectionStart;render();const q=document.getElementById('tq');q.focus();q.setSelectionRange(pos,pos);return}if(e.target.id==='swq'){window._swap.q=e.target.value.trim().toUpperCase();swapList();return}if(e.target.id==='dq'){state.dq=e.target.value;const pos=e.target.selectionStart;render();const q=document.getElementById('dq');q.focus();q.setSelectionRange(pos,pos);return}if(e.target.id==='edq'){const q=e.target.value.trim().toUpperCase();document.querySelectorAll('[data-edto]').forEach(b=>{b.hidden=!!q&&!b.dataset.edto.includes(q)});return}if(e.target.id==='pq'){state.pq=e.target.value;clearTimeout(window._pqT);window._pqT=setTimeout(()=>pdfSearch(state.pq),250);return}if(e.target.id==='sq'){state.sq=e.target.value;const pos=e.target.selectionStart;render();const q=document.getElementById('sq');q.focus();q.setSelectionRange(pos,pos);return}if(e.target.id==='nameq'){document.getElementById('namelist').innerHTML=nameList(e.target.value);return}if(e.target.id==='q'){state.q=e.target.value;const pos=e.target.selectionStart;render();const q=document.getElementById('q');q.focus();q.setSelectionRange(pos,pos)}});
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0);if(route()==='rota'&&!state.grid&&days[state.date].d.startsWith(state.month))scrollToDay(state.date)});
-localLists();
+localLists();refreshPhones();
 setInterval(refreshActive,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshActive()});window.addEventListener('focus',refreshActive);
 if(BOOT&&BOOT.fromCache){const ago=Date.now()-Date.parse(DEMO.at||0);if(ago>36e5)META.label='SAVED COPY'}
 document.getElementById('railfoot').textContent=DEMO.at?'Rota from the Google Sheet · read '+new Date(DEMO.at).toLocaleString('en-GB',{timeZone:'Asia/Bahrain',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
@@ -1458,7 +1628,7 @@ function parseOnCall(g){
   Sb.forEach((v,c)=>{if(SUB[v])cols.push({c,slot:SUB[v],pos:1})});
   const tl=Math.max(at(G,'TEAM LEADER'),at(Sb,'TEAM LEADER'));if(tl>=0)cols.push({c:tl,slot:'team_leader',pos:1});
   Sb.forEach((v,c)=>{if(v==='OT')cols.push({c,slot:'ot',pos:cols.filter(x=>x.slot==='ot').length+1})});
-  const ae=findCol(G,v=>v.startsWith('ACCIDENT')||v==='A&E'||v==='A & E'),it=findCol(G,v=>v.startsWith('INTERN'));
+  const ae=findCol(G,v=>v.startsWith('ACCIDENT')||v==='A&E'||v==='A & E'),it=findCol(G,v=>v.startsWith('INTERN')||v.startsWith('ROTAT'));
   if(ae>=0){const end=it>ae?it:G.length;let p=0;for(let c=ae;c<end;c++)cols.push({c,slot:'ae',pos:++p})}
   if(it>=0)cols.push({c:it,slot:'interns',pos:1});
   for(const need of['cons_general','team_leader','ot','wards','ae'])if(!cols.some(x=>x.slot===need))warn.push({issue:'column_missing',detail:need});
@@ -1474,7 +1644,7 @@ function parseMorning(g){
   const warn=[],out=[],ym=findMonth(g);
   if(!ym)throw new Error('No month in the title rows');
   const hr=findRow(g,v=>v.startsWith('MORNING CALL'));if(hr<0)throw new Error('No "Morning Call" header');
-  const H=g[hr].map(up),mc=findCol(H,v=>v.startsWith('MORNING CALL')),tr=findCol(H,v=>v.startsWith('TRAUMA')),sb=findCol(H,v=>v.startsWith('STANDBY'));
+  const H=g[hr].map(up),mc=findCol(H,v=>v.startsWith('MORNING CALL')),tr=findCol(H,v=>v.startsWith('TRAUMA')),sb=findCol(H,v=>v.startsWith('STANDBY')),scd=findCol(H,v=>v.startsWith('SCD'));
   for(const{r,iso}of readDays(g,hr+1,0,1,ym,warn)){
     const cell=c=>c<0?'':norm(g[r]?.[c]);
     if(cell(mc))out.push({date:iso,slot:'mc_junior',position:1,raw:splitNames(cell(mc))[0],cell:cellRef(r,mc)});
@@ -1483,9 +1653,42 @@ function parseMorning(g){
     if(tr>=0){const tc=[];for(let c=tr;c<(sb>tr?sb:tr+1);c++)tc.push(c);let pos=0;const all=[];
       tc.forEach(c=>{if(cell(c))splitNames(cell(c)).forEach(n=>{all.push(n);out.push({date:iso,slot:'trauma_ot',position:++pos,raw:n,cell:cellRef(r,c)})})});
       if(all.length&&all.length!==2)warn.push({cell:cellRef(r,tr),issue:'trauma_not_a_pair',detail:all.join(' / ')})}
-    if(sb>=0)for(let c=sb,p=1;c<sb+3;c++,p++)if(cell(c))out.push({date:iso,slot:'standby',position:p,raw:splitNames(cell(c))[0],cell:cellRef(r,c)});
+    if(sb>=0)for(let c=sb,p=1;c<sb+3&&(scd<0||c<scd);c++,p++)if(cell(c))out.push({date:iso,slot:'standby',position:p,raw:splitNames(cell(c))[0],cell:cellRef(r,c)});
+    // SCD (sickle cell disease) clinic: one name, column headed "SCD CLINIC" (from December 2026).
+    if(scd>=0&&cell(scd))out.push({date:iso,slot:'scd_clinic',position:1,raw:splitNames(cell(scd))[0],cell:cellRef(r,scd)});
   }
   return {month:ym,assignments:out,leave:[],warnings:warn};
+}
+// Interns rota tab: title with the month (e.g. "INTERNS ROTA NOVEMBER 2026"), a DATE | DAY | INTERN table,
+// then optional supervisor lines: a "1 - 14" line, then "NAME | DR X" lines (phone numbers are removed by the Apps Script).
+function dayOfMonth(v,ym){
+  v=norm(v);if(/^\d{1,2}$/.test(v))return +v;
+  let m=v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return +m[2]===ym.month?+m[3]:0;
+  m=v.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})$/);if(m){const a=+m[1],b=+m[2];if(b===ym.month)return a;if(a===ym.month)return b;return 0}
+  m=v.match(/^(\d{1,2})[\s\-]([A-Za-z]{3})/);if(m)return +m[1];
+  m=v.match(/^[A-Za-z]{3,9},?\s+(\d{1,2})\b/)||v.match(/^[A-Za-z]{3,9}\s+[A-Za-z]{3,9}\s+(\d{1,2})\b/);if(m)return +m[1];
+  return 0;
+}
+function parseInterns(g){
+  const ym=findMonth(g);if(!ym)throw new Error('No month in the title rows (e.g. "INTERNS ROTA NOVEMBER 2026")');
+  const hr=findRow(g,v=>v==='DATE');if(hr<0)throw new Error('No "DATE" header');
+  const H=g[hr].map(up),dc=findCol(H,v=>v==='DATE'),ic=findCol(H,v=>/^INTERNS?$/.test(v));
+  if(ic<0)throw new Error('No "INTERN" column');
+  // The dates win over the title (e.g. a December rota still titled "NOVEMBER").
+  const fromDates=(()=>{const P=[];for(let r=hr+1;r<g.length;r++){const v=norm((g[r]||[])[dc]);let m=v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m){P.push([+m[1],+m[2],+m[3],'iso']);continue}m=v.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/);if(m)P.push([+m[3],+m[1],+m[2],'ab'])}
+    if(!P.length)return null;const iso=P.filter(p=>p[3]==='iso');if(iso.length)return {year:iso[0][0],month:iso[0][1]};
+    const a=new Set(P.map(p=>p[1])),b=new Set(P.map(p=>p[2]));return a.size===1&&b.size>1?{year:P[0][0],month:P[0][1]}:b.size===1&&a.size>1?{year:P[0][0],month:P[0][2]}:null})();
+  if(fromDates&&(fromDates.month!==ym.month||fromDates.year!==ym.year)){ym.month=fromDates.month;ym.year=fromDates.year;ym.fixed=true}
+  const byDate={},sup={};let end=hr,period=null;
+  for(let r=hr+1;r<g.length;r++){const row=g[r]||[],d=dayOfMonth(row[dc],ym);if(!d){if(norm(row.join('')))break;continue}
+    end=r;const n=norm(row[ic]);if(n)byDate[isoDate(ym.year,ym.month,d)]=splitNames(n)}
+  for(let r=end+1;r<g.length;r++){const cells=(g[r]||[]).map(norm).filter(Boolean);if(!cells.length)continue;
+    const pm=cells.length===1&&cells[0].match(/^(\d{1,2})\s*[-–]\s*(\d{1,2})$/);if(pm){period=[+pm[1],+pm[2]];continue}
+    const dr=cells.find(c=>/^DR\.?\s/i.test(c));
+    if(dr&&!/^DR\.?\s/i.test(cells[0]))(sup[up(cells[0])]=sup[up(cells[0])]||[]).push({a:period?period[0]:1,b:period?period[1]:31,dr:'Dr '+norm(dr.replace(/^DR\.?\s*/i,'')).replace(/\b([a-z])([a-z]*)/gi,(x,p,q)=>p.toUpperCase()+q.toLowerCase())})}
+  const last=Math.max(0,...Object.values(sup).flat().map(p=>p.b)),eom=new Date(Date.UTC(ym.year,ym.month,0)).getUTCDate();
+  if(last>=28)Object.values(sup).flat().forEach(p=>{if(p.b===last)p.b=eom});   // "15 - 30" in a 31-day month
+  return {month:ym,byDate,sup,titleWrong:!!ym.fixed};
 }
 function parseFooterLeave(rows,ym,warn){
   // Lines under the table containing "leave", e.g.
@@ -1516,7 +1719,7 @@ function parseRange(s,ym){
 }
 
 // ---------- Sheet tabs → the app's data ----------
-const SLOT_K={cons_general:'cons',cons_spine:'cons',cons_pelvis:'cons',cons_paeds:'cons',cons_hipknee:'cons',cons_upperlimb:'cons',cons_foot:'cons',team_leader:'tl',ot:'ot',wards:'wards',ae:'ae',interns:'interns',mc_junior:'mcj',mc_senior:'mcs',trauma_ot:'tr',standby:'sb'};
+const SLOT_K={scd_clinic:'scd',cons_general:'cons',cons_spine:'cons',cons_pelvis:'cons',cons_paeds:'cons',cons_hipknee:'cons',cons_upperlimb:'cons',cons_foot:'cons',team_leader:'tl',ot:'ot',wards:'wards',ae:'ae',interns:'interns',mc_junior:'mcj',mc_senior:'mcs',trauma_ot:'tr',standby:'sb'};
 const SLOT_IDX={cons_general:0,cons_spine:1,cons_pelvis:2,cons_paeds:3,cons_hipknee:4,cons_upperlimb:5,cons_foot:6,team_leader:7,wards:10,interns:15};
 // Neurosurgery covering a column may be written NEURO or NS.
 const NEURO_WORDS=['NS','NEURO','NEUROSURGERY','NEURO SURGERY'];
@@ -1536,12 +1739,22 @@ function buildData(p){
   const names=new Set(staff.map(s=>s.n));
   // A name that is someone else's spelling (e.g. merged duplicate) belongs to that person.
   const people=staff.filter(s=>!aliasMap[s.n]||!names.has(aliasMap[s.n]));
-  const canon=n=>{n=up(n);return aliasMap[n]&&names.has(aliasMap[n])?aliasMap[n]:n};
+  // Spellings are matched ignoring dots, spaces and capitals: "YOUSIF ALI" = "Yousif.Ali" = "YOUSIF.ALI".
+  const key=n=>up(n).replace(/[^A-Z0-9]/g,''),keyMap={};
+  staff.forEach(s=>{const k=key(s.n);if(!keyMap[k])keyMap[k]=s.n});
+  Object.entries(aliasMap).forEach(([a,n])=>{const k=key(a);if(!keyMap[k]||keyMap[k]===a)keyMap[k]=n});
+  const canon=n=>{n=up(n);if(aliasMap[n]&&names.has(aliasMap[n]))return aliasMap[n];if(names.has(n))return n;const k=keyMap[key(n)];return k&&names.has(k)?(aliasMap[k]&&names.has(aliasMap[k])?aliasMap[k]:k):n};
+  const seen=new Set();
   // Rota tabs
   const months={};
   (p.tabs||[]).forEach(t=>{
     const g=t.values||[];
     const isOC=g.some(r=>r.some(v=>up(v)==='CONSULTANTS')),isMO=!isOC&&g.some(r=>r.some(v=>up(v).startsWith('MORNING CALL')));
+    const isIN=!isOC&&!isMO&&g.some(r=>r.some(v=>/^INTERNS?$/.test(up(v))))&&g.some(r=>r.some(v=>up(v)==='DATE'));
+    if(isIN){let res;try{res=parseInterns(g)}catch(e){warnings.push({tab:t.name,issue:'unreadable',detail:e.message});return}
+      const key=`${res.month.year}-${String(res.month.month).padStart(2,'0')}`,M=months[key]=months[key]||{};
+      if(M.in){warnings.push({tab:t.name,issue:'duplicate_month',detail:`"${M.inTab}" already has the ${key} interns rota; this tab was skipped`});return}
+      M.in=res;M.inTab=t.name;if(res.titleWrong)warnings.push({tab:t.name,issue:'title_month',detail:`The title says another month, but the dates are ${key}; the dates were used`});return}
     if(!isOC&&!isMO)return;
     let res;try{res=isOC?parseOnCall(g):parseMorning(g)}catch(e){warnings.push({tab:t.name,issue:'unreadable',detail:e.message});return}
     const key=`${res.month.year}-${String(res.month.month).padStart(2,'0')}`,M=months[key]=months[key]||{};
@@ -1549,20 +1762,23 @@ function buildData(p){
     if(M[part]){warnings.push({tab:t.name,issue:'duplicate_month',detail:`"${M[part+'Tab']}" already has ${key}; this tab was skipped`});return}
     M[part]=res;M[part+'Tab']=t.name;res.warnings.forEach(w=>warnings.push({tab:t.name,...w}));
   });
-  const days=[],leave=[],unknown={},consCols={};
+  const days=[],leave=[],unknown={},consCols={},internSup=[];
   Object.keys(months).sort().forEach(key=>{
     const M=months[key];
     if(!M.oc){warnings.push({tab:M.moTab,issue:'no_oncall_tab',detail:`No on-call tab for ${key}, so this month is not shown`});return}
     if(!M.oc.assignments.length){warnings.push({tab:M.ocTab,issue:'empty_month',detail:`${key} has no names yet, so it is not shown`});return}
     const [y,m]=key.split('-').map(Number),n=new Date(Date.UTC(y,m,0)).getUTCDate(),byDate={};
-    for(let d=1;d<=n;d++){const iso=isoDate(y,m,d);byDate[iso]={d:iso,dow:dowOf(iso),oc:Array(16).fill(''),mo:['','',[],['','','']],cells:[]};days.push(byDate[iso])}
-    const add=(a,tab,isOC)=>{const x=byDate[a.date];if(!x)return;const k=SLOT_K[a.slot];if(NEURO_WORDS.includes(a.raw))a.raw='NEURO';
+    for(let d=1;d<=n;d++){const iso=isoDate(y,m,d);byDate[iso]={d:iso,dow:dowOf(iso),oc:Array(16).fill(''),mo:['','',[],['','',''],''],cells:[],hasIn:!!M.in,it:[]};days.push(byDate[iso])}
+    if(M.in)Object.entries(M.in.sup).forEach(([n,ps])=>ps.forEach(p=>internSup.push({n:canon(n),a:isoDate(y,m,p.a),b:isoDate(y,m,p.b),dr:p.dr})));
+    if(M.in)Object.entries(M.in.byDate).forEach(([iso,ns])=>{const x=byDate[iso];if(!x)return;const dd=+iso.slice(8);
+      ns.forEach(n=>seen.add(n));x.it=ns.map(n=>({n:canon(n),dr:((M.in.sup[up(n)]||[]).find(p=>p.a<=dd&&dd<=p.b)||{}).dr||''}))});
+    const add=(a,tab,isOC)=>{const x=byDate[a.date];if(!x)return;const k=SLOT_K[a.slot];if(NEURO_WORDS.includes(a.raw))a.raw='NEURO';seen.add(a.raw);
       x.cells.push({k,n:a.raw,cell:`'${tab}'!${a.cell}`});
       if(a.raw!=='NEURO'&&a.raw!=='ROTATOR'&&!names.has(canon(a.raw)))(unknown[a.raw]=unknown[a.raw]||[]).push(`${tab}!${a.cell}`);
       if(isOC){let i=SLOT_IDX[a.slot];if(a.slot==='ot')i=a.position<=2?7+a.position:-1;if(a.slot==='ae')i=a.position<=4?10+a.position:-1;
         if(i>=0&&!x.oc[i])x.oc[i]=a.raw;
         if(k==='cons'&&i>0){const c=canon(a.raw);(consCols[c]=consCols[c]||{})[i]=(consCols[c][i]||0)+1}}
-      else{if(a.slot==='mc_junior')x.mo[0]=a.raw;if(a.slot==='mc_senior')x.mo[1]=a.raw;if(a.slot==='trauma_ot')x.mo[2].push(a.raw);if(a.slot==='standby'&&a.position<=3)x.mo[3][a.position-1]=a.raw}};
+      else{if(a.slot==='mc_junior')x.mo[0]=a.raw;if(a.slot==='mc_senior')x.mo[1]=a.raw;if(a.slot==='trauma_ot')x.mo[2].push(a.raw);if(a.slot==='standby'&&a.position<=3)x.mo[3][a.position-1]=a.raw;if(a.slot==='scd_clinic')x.mo[4]=a.raw}};
     M.oc.assignments.forEach(a=>add(a,M.ocTab,true));
     if(M.mo)M.mo.assignments.forEach(a=>add(a,M.moTab,false));
     M.oc.leave.forEach(l=>leave.push({n:canon(l.name),s:l.start,e:l.end,kind:''}));
@@ -1570,7 +1786,7 @@ function buildData(p){
   Object.entries(unknown).forEach(([n,cells])=>{people.push({n,g:'unconfirmed',status:'unknown'});warnings.push({issue:'unknown_name',detail:n,cells})});
   people.forEach(s=>{const c=consCols[s.n];if(s.g==='consultant'&&c){const best=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];s.sub=SUB_KEYS[+best[0]]}});
   const firms=[...new Set([...firmLead,...Object.values(firmOf)])].filter(l=>names.has(l)).map(lead=>({lead,term:'',members:people.filter(s=>firmOf[s.n]===lead&&s.status!=='inactive').map(s=>s.n)}));
-  return {docs:p.docs||{},meta:{label:'',note:'',drafts:[]},staff:people,aliases:Object.entries(aliasMap),firms,days,leave,coordinators:COORDINATORS,warnings,at:p.at};
+  return {internSup,demoPhones:p.demoPhones,demoCode:p.demoCode,docs:p.docs||{},meta:{label:p.demoLabel||'',note:'',drafts:[]},staff:people,aliases:[...Object.entries(aliasMap),...[...seen].filter(r=>canon(r)!==r&&!aliasMap[r]).map(r=>[r,canon(r)])],firms,days,leave,coordinators:COORDINATORS,warnings,at:p.at};
 }
 
 // ---------- talking to the Google Sheet ----------
@@ -1584,6 +1800,7 @@ function bootMessage(title,body,retry){
   document.getElementById('main').innerHTML=`<div class="boot"><div class="mark">${''}</div><h1>${title}</h1><p class="note">${body}</p>${retry?'<button class="btn primary" onclick="location.reload()">Try again</button>':''}</div>`;
 }
 (async function boot(){
+  if(window.DEMO_PAYLOAD){start(window.DEMO_PAYLOAD,{fromCache:false});return}
   if(!/^https:\/\/script\.google(usercontent)?\.com\//.test(API)){bootMessage('Not connected yet','This copy of the app has no Google Sheet link. Put the Apps Script web-app link into <b>const API</b> at the top of the script.',false);return}
   const cached=readCache();
   if(cached){
