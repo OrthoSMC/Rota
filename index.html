@@ -1684,9 +1684,14 @@ function parseInterns(g){
   for(let r=hr+1;r<g.length;r++){const row=g[r]||[],d=dayOfMonth(row[dc],ym);if(!d){if(norm(row.join('')))break;continue}
     end=r;const n=norm(row[ic]);if(n)byDate[isoDate(ym.year,ym.month,d)]=splitNames(n)}
   for(let r=end+1;r<g.length;r++){const cells=(g[r]||[]).map(norm).filter(Boolean);if(!cells.length)continue;
-    const pm=cells.length===1&&cells[0].match(/^(\d{1,2})\s*[-–]\s*(\d{1,2})$/);if(pm){period=[+pm[1],+pm[2]];continue}
+    const pc=cells.map(c=>c.match(/^(?:from\s*)?(\d{1,2})(?:st|nd|rd|th)?\s*(?:-|–|—|to|till|until)\s*(\d{1,2})(?:st|nd|rd|th)?\b/i)).find(Boolean);
+    if(pc){period=[+pc[1],+pc[2]];if(!cells.some(c=>/^DR\.?\s/i.test(c)))continue}
     const dr=cells.find(c=>/^DR\.?\s/i.test(c));
     if(dr&&!/^DR\.?\s/i.test(cells[0]))(sup[up(cells[0])]=sup[up(cells[0])]||[]).push({a:period?period[0]:1,b:period?period[1]:31,dr:'Dr '+norm(dr.replace(/^DR\.?\s*/i,'')).replace(/\b([a-z])([a-z]*)/gi,(x,p,q)=>p.toUpperCase()+q.toLowerCase())})}
+  // Safety check: if an intern works no day inside the period written for them, use the half of the month they actually work.
+  const eom0=new Date(Date.UTC(ym.year,ym.month,0)).getUTCDate(),worked={};
+  Object.entries(byDate).forEach(([iso,ns])=>ns.forEach(n=>(worked[up(n)]=worked[up(n)]||[]).push(+iso.slice(8))));
+  Object.entries(sup).forEach(([n,ps])=>{const w=worked[n]||[];if(!w.length)return;ps.forEach(p=>{if(!w.some(d=>p.a<=d&&d<=p.b)){const first=w.filter(d=>d<15).length>=w.filter(d=>d>=15).length;p.a=first?1:15;p.b=first?14:eom0;p.guessed=true}})});
   const last=Math.max(0,...Object.values(sup).flat().map(p=>p.b)),eom=new Date(Date.UTC(ym.year,ym.month,0)).getUTCDate();
   if(last>=28)Object.values(sup).flat().forEach(p=>{if(p.b===last)p.b=eom});   // "15 - 30" in a 31-day month
   return {month:ym,byDate,sup,titleWrong:!!ym.fixed};
