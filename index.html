@@ -401,7 +401,8 @@ const sess=k=>{try{return sessionStorage.getItem(k)}catch(e){return null}};
 let state={admin:!!sess('orthoPw'),adminLoaded:false,sheetUrl:'',adminTab:sess('orthoAdminTab')||'requests',wGroup:'senior',wMetric:'oc',wMonth:null,wSort:'desc',uf:null,leaveReqs:[],sheetPreview:false,publishedMsg:'',mf:null,date:todayIdx,me:store.get('me',null),rota:'oncall',month:days[todayIdx].d.slice(0,7),grid:true,past:false,q:'',teamTab:'firms',requests:[]};
 if(state.me&&!STAFF[state.me])state.me=null;
 
-const seesLeave=()=>(state.admin&&state.adminLoaded)||(!!state.me&&DEMO.coordinators.includes(state.me));
+const isCoord=n=>!!n&&DEMO.coordinators.some(c=>c.replace(/[^A-Z0-9]/gi,'').toUpperCase()===String(n).replace(/[^A-Z0-9]/gi,'').toUpperCase());
+const seesLeave=()=>(state.admin&&state.adminLoaded)||(!!state.me&&isCoord(state.me));
 const isPerson=n=>n&&n!=='NEURO'&&n!=='ROTATOR';
 const leaveOf=(n,d)=>DEMO.leave.filter(l=>l.n===canon(n)&&l.s<=d&&d<=l.e);
 function duties(i){
@@ -603,7 +604,7 @@ function viewMe(){
     <div class="agenda">${weeks.filter(Boolean).map(w=>`<div class="wk"><div class="eyebrow">Week of ${fmt(Math.max(0,w[0].i-days[w[0].i].dow))}</div>${w.map(item).join('')}</div>`).join('')||'<p class="none">No more duties scheduled.</p>'}</div></div>`;
   }
   const months=[...new Set(days.map(d=>d.d.slice(0,7)))];
-  return `${topbar('My schedule',esc(state.me),`<div class="note">${GRADE_NAME[st.g]}${firm?` · Firm: ${esc(firm.lead)}`:''}${DEMO.coordinators.includes(state.me)?' · Rota coordinator':''} · <button class="note" style="border:0;background:none;padding:0;text-decoration:underline" data-pickme>Change name</button></div>${months.length>1?monthTabs():''}`)}
+  return `${topbar('My schedule',esc(state.me),`<div class="note">${GRADE_NAME[st.g]}${firm?` · Firm: ${esc(firm.lead)}`:''}${isCoord(state.me)?' · Rota coordinator':''} · <button class="note" style="border:0;background:none;padding:0;text-decoration:underline" data-pickme>Change name</button></div>${months.length>1?monthTabs():''}`)}
   <div class="stats">${stat('oc',`On-calls in ${MON[+month.slice(5)-1]}`)}${stat('we','Fri / Sat on-calls')}${stat('mo','Morning duties')}</div>
   <p class="note" style="margin:6px 2px 0">Tap a number to list those duties. Tap a duty to see the whole team that day.</p>
   <button class="btn block" style="margin-top:12px" data-leave>Apply for leave</button>
@@ -671,7 +672,7 @@ function viewTeam(){
     const fv=state.firmView||'firms';
     const fseg=`<div class="seg" style="margin-bottom:10px"><button aria-pressed="${fv==='firms'}" data-firmview="firms">Firms</button><button aria-pressed="${fv==='assign'}" data-firmview="assign">Firm assignments</button></div>`;
     body=fv==='assign'?`${fseg}<p class="note" style="margin:0 0 10px">Which days each consultant has clinic and theatre.</p>${firmAssignments()}`
-     :`${fseg}<p class="note" style="margin:0 0 10px">Firms come from the Firm column of the Staff tab.</p><div class="daylist wide">${DEMO.firms.map(f=>{const sub=STAFF[f.lead]?.sub;return `<div class="card firm"><header><span class="ic">${SUBICON[sub]||SUBICON.gen}</span><div><b>${esc(f.lead)}</b><div class="note">${esc(STAFF[f.lead]?.full||(sub?SUBS.find(x=>x[0]===sub)[1]:'Consultant'))} · ${f.members.length} doctors</div></div></header><div class="people">${f.members.map(m=>`<button class="chip" data-person="${esc(m)}">${esc(m)}<span class="g">${GRADE[STAFF[m]?.g]||''}</span></button>`).join('')}${internsOfFirm(f.lead,TODAY).map(p=>`${STAFF[p.n]?`<button class="chip" data-person="${esc(p.n)}">`:`<button class="chip" data-intern="${esc(p.n)}">`}${esc(p.n)}<span class="g" style="background:var(--d-it-s);color:var(--d-it)">INT ${+p.a.slice(8)}–${+p.b.slice(8)} ${MON[+p.b.slice(5,7)-1]}</span></button>`).join('')}</div></div>`}).join('')}</div>`;
+     :`${fseg}<p class="note" style="margin:0 0 10px">Firms come from the Firm column of the Staff tab.</p><div class="daylist wide">${DEMO.firms.map(f=>{const sub=STAFF[f.lead]?.sub;return `<div class="card firm"><header><span class="ic">${SUBICON[sub]||SUBICON.gen}</span><div><b>${esc(f.lead)}</b><div class="note">${esc(STAFF[f.lead]?.full||(sub?SUBS.find(x=>x[0]===sub)[1]:'Consultant'))} · ${f.members.length} doctors</div></div></header><div class="people">${f.members.map(m=>`<button class="chip" data-person="${esc(m)}">${esc(m)}<span class="g">${GRADE[STAFF[m]?.g]||''}</span></button>`).join('')}${internsOfFirm(f.lead,TODAY).filter(p=>!f.members.includes(p.n)).map(p=>`${STAFF[p.n]?`<button class="chip" data-person="${esc(p.n)}">`:`<button class="chip" data-intern="${esc(p.n)}">`}${esc(p.n)}<span class="g" style="background:var(--d-it-s);color:var(--d-it)">INT ${+p.a.slice(8)}–${+p.b.slice(8)} ${MON[+p.b.slice(5,7)-1]}</span></button>`).join('')}</div></div>`}).join('')}</div>`;
   }else{
     const q=state.q.trim().toUpperCase();
     const rowsHtml=order.map(g=>{const ppl=DEMO.staff.filter(s=>s.status!=='inactive'&&s.g===g&&(!q||s.n.includes(q)||(s.full||'').toUpperCase().includes(q)));if(!ppl.length)return '';
@@ -1742,6 +1743,7 @@ function buildData(p){
   // Spellings are matched ignoring dots, spaces and capitals: "YOUSIF ALI" = "Yousif.Ali" = "YOUSIF.ALI".
   const key=n=>up(n).replace(/[^A-Z0-9]/g,''),keyMap={};
   staff.forEach(s=>{const k=key(s.n);if(!keyMap[k])keyMap[k]=s.n});
+  staff.forEach(s=>{if(s.full){const k=key(s.full);if(k&&!keyMap[k])keyMap[k]=s.n}});   // full name (column B) also matches
   Object.entries(aliasMap).forEach(([a,n])=>{const k=key(a);if(!keyMap[k]||keyMap[k]===a)keyMap[k]=n});
   const canon=n=>{n=up(n);if(aliasMap[n]&&names.has(aliasMap[n]))return aliasMap[n];if(names.has(n))return n;const k=keyMap[key(n)];return k&&names.has(k)?(aliasMap[k]&&names.has(aliasMap[k])?aliasMap[k]:k):n};
   const seen=new Set();
@@ -1785,7 +1787,7 @@ function buildData(p){
   });
   Object.entries(unknown).forEach(([n,cells])=>{people.push({n,g:'unconfirmed',status:'unknown'});warnings.push({issue:'unknown_name',detail:n,cells})});
   people.forEach(s=>{const c=consCols[s.n];if(s.g==='consultant'&&c){const best=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];s.sub=SUB_KEYS[+best[0]]}});
-  const firms=[...new Set([...firmLead,...Object.values(firmOf)])].filter(l=>names.has(l)).map(lead=>({lead,term:'',members:people.filter(s=>firmOf[s.n]===lead&&s.status!=='inactive').map(s=>s.n)}));
+  const firms=[...new Set([...firmLead,...Object.values(firmOf)].map(canon))].filter(l=>names.has(l)).map(lead=>({lead,term:'',members:people.filter(s=>firmOf[s.n]&&canon(firmOf[s.n])===lead&&s.n!==lead&&s.status!=='inactive'&&s.g!=='intern').map(s=>s.n)}));
   return {internSup,demoPhones:p.demoPhones,demoCode:p.demoCode,docs:p.docs||{},meta:{label:p.demoLabel||'',note:'',drafts:[]},staff:people,aliases:[...Object.entries(aliasMap),...[...seen].filter(r=>canon(r)!==r&&!aliasMap[r]).map(r=>[r,canon(r)])],firms,days,leave,coordinators:COORDINATORS,warnings,at:p.at};
 }
 
