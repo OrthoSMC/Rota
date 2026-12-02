@@ -386,7 +386,7 @@ const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','De
 const ALIAS=Object.fromEntries(DEMO.aliases);const canon=n=>ALIAS[n]||n;
 const STAFF=Object.fromEntries(DEMO.staff.map(s=>[s.n,s]));
 const FIRM_OF={};DEMO.firms.forEach(f=>{FIRM_OF[f.lead]=f;f.members.forEach(m=>FIRM_OF[m]=f)});
-const days=DEMO.days.map((x,i)=>({...x,i,we:x.dow===5||x.dow===6,dd:+x.d.slice(8),m:+x.d.slice(5,7)}));
+const days=DEMO.days.map((x,i)=>({...x,i,we:x.dow===5||x.dow===6||!!x.hol,dd:+x.d.slice(8),m:+x.d.slice(5,7)}));
 const idxOf=Object.fromEntries(days.map(d=>[d.d,d.i]));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 const META=DEMO.meta||{label:'DEMO DATA',note:'Demonstration build. All names are fictional. Nothing you do here is sent anywhere.',drafts:['2026-12']};
@@ -443,8 +443,8 @@ function checks(){
     const ae=oc.slice(11,15).filter(Boolean);
     if(ae.length<3)gap.push({i:x.i,what:'A&E below 3 doctors',bad:true});
     if(ae.filter(n=>STAFF[canon(n)]?.g==='senior').length<2)grade.push({i:x.i,what:'A&E has fewer than 2 seniors'});
-    if(x.dow<=4){if(!j)gap.push({i:x.i,what:'Junior morning call'});if(!s)gap.push({i:x.i,what:'Senior morning call'})}
-    if((x.dow===0||x.dow===3)&&t.length<2)gap.push({i:x.i,what:'Trauma O.T. pair'});
+    if(!x.we){if(!j)gap.push({i:x.i,what:'Junior morning call'});if(!s)gap.push({i:x.i,what:'Senior morning call'})}
+    if(!x.we&&(x.dow===0||x.dow===3)&&t.length<2)gap.push({i:x.i,what:'Trauma O.T. pair'});
     duties(x.i).forEach(d=>{if(d.n==='ROTATOR')unres.push({i:x.i,k:d.k});else if(isPerson(d.n)&&leaveOf(d.n,x.d).length)leave.push({i:x.i,n:canon(d.n),k:d.k,l:leaveOf(d.n,x.d)[0]})});
   });
   return {gap,leave,unres,grade};
@@ -525,7 +525,7 @@ function viewToday(){
   const row=(k,label,list,empty='—')=>{const l=list.filter(Boolean);return `<div class="duty" style="${cv(DUTY[k].c)}">${tag(k)}<div><div class="lbl">${label}</div><div class="people">${l.length?l.map(n=>chip(n,iso,{showGrade:k==='ae'})).join(''):`<span class="none">${empty}</span>`}</div></div></div>`};
   const ae=oc.slice(11,15).filter(Boolean),aeS=ae.filter(n=>STAFF[canon(n)]?.g==='senior').length;
   const oncall=`<div class="card">${row('tl','Team Leader',[oc[7]])}${row('ot','Operation Theatre',[oc[8],oc[9]])}${row('wards','Wards',[oc[10]])}${row('ae',`A&E · ${ae.length} doctors, ${aeS} senior`,ae)}${oc[15]?row('interns','Rotators',[oc[15]]):''}${internRow(x)}</div>`;
-  const morning=x.dow>4?`<div class="card"><span class="none">No morning duties on Fridays and Saturdays.</span></div>`:
+  const morning=x.we?`<div class="card"><span class="none">${x.hol?`Public holiday${x.hol!=='Public holiday'?' · '+esc(x.hol):''}: no morning duties, weekend rota.`:'No morning duties on Fridays and Saturdays.'}</span></div>`:
    `<div class="card">${row('mcj','Junior morning call',[j])}${row('mcs','Senior morning call',[s])}${(x.dow===0||x.dow===3)?`<div class="duty" style="${cv('tr')}">${tag('tr')}<div><div class="lbl">Trauma O.T.</div><div class="pair">${t.map(n=>chip(n,iso)).join('<span>/</span>')}</div></div></div>`:''}${row('sb','Standby & Help',sb)}${hasScd(x.d)?row('scd','SCD clinic',[x.mo[4]]):''}</div>`;
   return `${topbar(i===todayIdx&&inRange?'Active on-call':'Orthopaedics on call',fmtLong(i),strip())}
   <div class="today-cols"><div>
@@ -556,7 +556,7 @@ function cardOnCall(x){
   const oc=x.oc,iso=x.d;
   const cons=SUBS.map(([k,lab],c)=>oc[c]?`<button class="mini${c===0?' gen':''}" ${isPerson(oc[c])?`data-person="${esc(canon(oc[c]))}"`:''} title="${lab}">${SUBICON[k]}${esc(oc[c]==='NEURO'?'Neuro':canon(oc[c]))}</button>`:'').join('');
   const r=(k,l)=>{l=l.filter(Boolean);return l.length?`<div class="r" style="${cv(DUTY[k].c)}">${tag(k)}<div class="people">${l.map(n=>chip(n,iso)).join('')}</div></div>`:''};
-  return `<article class="dcard${x.we?' we':''}${x.i===todayIdx&&inRange?' today':''}" id="d${x.i}"><header><b>${fmt(x.i)}</b>${x.i===todayIdx&&inRange?`<span class="badge">TODAY</span>`:!oc[0]?`<span class="badge" style="--c:var(--alert);--c-s:var(--alert-soft)">NO GENERAL</span>`:''}</header>
+  return `<article class="dcard${x.we?' we':''}${x.i===todayIdx&&inRange?' today':''}" id="d${x.i}"><header><b>${fmt(x.i)}${x.hol?' <span class="badge" style="--c:var(--warn);--c-s:var(--warn-soft)">HOLIDAY</span>':''}</b>${x.i===todayIdx&&inRange?`<span class="badge">TODAY</span>`:!oc[0]?`<span class="badge" style="--c:var(--alert);--c-s:var(--alert-soft)">NO GENERAL</span>`:''}</header>
     <div class="consline">${cons}</div>${r('tl',[oc[7]])}${r('ot',[oc[8],oc[9]])}${r('wards',[oc[10]])}${r('ae',oc.slice(11,15))}${r('interns',[oc[15]])}${(x.it||[]).length?`<div class="r" style="${cv('it')}">${tag('intern')}<div class="people">${x.it.map(internChip).join('')}</div></div>`:''}</article>`;
 }
 function cardMorning(x){
@@ -567,13 +567,13 @@ function gridOnCall(ms){
   const sub=['General','Spine','Pelvis','Paeds','Hip & Knee','Upper limb','Foot','','OT','OT','Wards','','','','',''];
   const gs=new Set([0,7,8,11,15]),hasIn=ms.some(x=>x.hasIn);
   const head=`<thead><tr><th class="d" rowspan="2">Date</th><th class="grp gs" colspan="7" style="${cv('cons')}">Consultants</th><th class="grp gs" style="${cv('tl')}">Team leader</th><th class="grp gs" colspan="3" style="${cv('ot')}">Operation theatre</th><th class="grp gs" colspan="4" style="${cv('ae')}">Accident &amp; Emergency</th><th class="grp gs" style="${cv('in')}">Rotators</th>${hasIn?`<th class="grp gs" style="${cv('it')}">Interns rota</th>`:''}</tr><tr>${sub.map((h,c)=>`<th class="${gs.has(c)?'gs':''}">${h}</th>`).join('')}${hasIn?'<th class="gs"></th>':''}</tr></thead>`;
-  return `<div class="tablewrap"><table class="rota">${head}<tbody>${ms.map(x=>`<tr class="${x.we?'we':''}${x.i===todayIdx&&inRange?' today':''}"><td class="d">${String(x.dd).padStart(2,'0')} ${DOW[x.dow]}</td>${x.oc.map((n,c)=>{const g=gs.has(c)?'gs ':'';if(!n)return c===0?`<td class="${g}gap">MISSING</td>`:`<td class="${g}"></td>`;return `<td class="${g}n${seesLeave()&&isPerson(n)&&leaveOf(n,x.d).length?' lv':''}">${editable(x.i,K_OF_COL(c),n,esc(n==='NEURO'?'NEURO':canon(n)))}</td>`}).join('')}${hasIn?`<td class="gs n">${(x.it||[]).map(o=>esc(o.n)).join(' / ')}</td>`:''}</tr>`).join('')}</tbody></table></div>`;
+  return `<div class="tablewrap"><table class="rota">${head}<tbody>${ms.map(x=>`<tr class="${x.we?'we':''}${x.i===todayIdx&&inRange?' today':''}"><td class="d" ${x.hol?`title="${esc(x.hol)}"`:''}>${String(x.dd).padStart(2,'0')} ${DOW[x.dow]}${x.hol?' <span class="badge" style="--c:var(--warn);--c-s:var(--warn-soft)">HOL</span>':''}</td>${x.oc.map((n,c)=>{const g=gs.has(c)?'gs ':'';if(!n)return c===0?`<td class="${g}gap">MISSING</td>`:`<td class="${g}"></td>`;return `<td class="${g}n${seesLeave()&&isPerson(n)&&leaveOf(n,x.d).length?' lv':''}">${editable(x.i,K_OF_COL(c),n,esc(n==='NEURO'?'NEURO':canon(n)))}</td>`}).join('')}${hasIn?`<td class="gs n">${(x.it||[]).map(o=>esc(o.n)).join(' / ')}</td>`:''}</tr>`).join('')}</tbody></table></div>`;
 }
 function gridMorning(ms){
   const sc=ms.some(x=>x.mo[4]);
   const head=`<thead><tr><th class="d" rowspan="2">Date</th><th class="grp gs" colspan="2" style="${cv('mc')}">Morning call</th><th class="grp gs" style="${cv('tr')}">Trauma O.T.</th><th class="grp gs" colspan="3" style="${cv('sb')}">Standby &amp; Help</th>${sc?`<th class="grp gs" style="${cv('sc')}">SCD clinic</th>`:''}</tr><tr><th class="gs">Junior</th><th>Senior</th><th class="gs">Pair</th><th class="gs">1</th><th>2</th><th>3</th>${sc?'<th class="gs"></th>':''}</tr></thead>`;
   const td=(n,g,iso,i,k)=>n?`<td class="${g}n${seesLeave()&&isPerson(n)&&leaveOf(n,iso).length?' lv':''}">${editable(i,k,n,esc(n==='ROTATOR'?'ROTATOR ?':canon(n)))}</td>`:`<td class="${g}"></td>`;
-  return `<div class="tablewrap"><table class="rota">${head}<tbody>${ms.map(x=>{const [j,s,t,sb]=x.mo;return x.we?`<tr class="we"><td class="d">${String(x.dd).padStart(2,'0')} ${DOW[x.dow]}</td><td class="gs" colspan="${sc?7:6}" style="text-align:left;color:var(--faint)">No morning duties</td></tr>`:`<tr class="${x.i===todayIdx&&inRange?'today':''}"><td class="d">${String(x.dd).padStart(2,'0')} ${DOW[x.dow]}</td>${td(j,'gs ',x.d,x.i,'mcj')}${td(s,'',x.d,x.i,'mcs')}<td class="gs n">${t.map(n=>editable(x.i,'tr',n,esc(canon(n)))).join(' / ')}</td>${td(sb[0],'gs ',x.d,x.i,'sb')}${td(sb[1],'',x.d,x.i,'sb')}${td(sb[2],'',x.d,x.i,'sb')}${sc?td(x.mo[4],'gs ',x.d,x.i,'scd'):''}</tr>`}).join('')}</tbody></table></div>`;
+  return `<div class="tablewrap"><table class="rota">${head}<tbody>${ms.map(x=>{const [j,s,t,sb]=x.mo;return x.we?`<tr class="we"><td class="d">${String(x.dd).padStart(2,'0')} ${DOW[x.dow]}</td><td class="gs" colspan="${sc?7:6}" style="text-align:left;color:var(--faint)">${x.hol?'Public holiday'+(x.hol!=='Public holiday'?' · '+esc(x.hol):'')+': no morning duties':'No morning duties'}</td></tr>`:`<tr class="${x.i===todayIdx&&inRange?'today':''}"><td class="d">${String(x.dd).padStart(2,'0')} ${DOW[x.dow]}</td>${td(j,'gs ',x.d,x.i,'mcj')}${td(s,'',x.d,x.i,'mcs')}<td class="gs n">${t.map(n=>editable(x.i,'tr',n,esc(canon(n)))).join(' / ')}</td>${td(sb[0],'gs ',x.d,x.i,'sb')}${td(sb[1],'',x.d,x.i,'sb')}${td(sb[2],'',x.d,x.i,'sb')}${sc?td(x.mo[4],'gs ',x.d,x.i,'scd'):''}</tr>`}).join('')}</tbody></table></div>`;
 }
 
 // ---------- Me ----------
@@ -582,7 +582,7 @@ function viewMe(){
   const st=STAFF[state.me],list=myDuties(state.me),firm=FIRM_OF[state.me];
   const nextI=list.findIndex(d=>d.i>=todayIdx);
   const month=state.month,mName=`${MONL[+month.slice(5)-1]} ${month.slice(0,4)}`,inM=list.filter(d=>days[d.i].d.startsWith(month));
-  const F={oc:{t:'On-call duties',f:d=>d.rota==='oc'},we:{t:'Friday / Saturday on-calls',f:d=>d.rota==='oc'&&days[d.i].we},mo:{t:'Morning duties',f:d=>d.rota==='mo'}};
+  const F={oc:{t:'On-call duties',f:d=>d.rota==='oc'},we:{t:'Friday / Saturday / holiday on-calls',f:d=>d.rota==='oc'&&days[d.i].we},mo:{t:'Morning duties',f:d=>d.rota==='mo'}};
   const n=k=>inM.filter(F[k].f).length;
   const stat=(k,label)=>`<button class="stat" data-mf="${k}" aria-pressed="${state.mf===k}"><b>${n(k)}</b><span>${label}</span></button>`;
   const lv=DEMO.leave.filter(l=>l.n===state.me);
@@ -600,12 +600,12 @@ function viewMe(){
     const shown=list.filter(d=>(state.past||d.i>=todayIdx)&&(!state.uf||UF[state.uf](d)));
     const weeks=[];shown.forEach(d=>{const w=Math.floor((Date.parse(days[d.i].d)-Date.parse('2026-09-27'))/(7*864e5));(weeks[w]=weeks[w]||[]).push(d)});
     listHtml=`<div class="section"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2>${state.past?'All duties':'Coming up'}</h2><div class="seg" style="width:auto"><button aria-pressed="${!state.past}" data-past="0">Upcoming</button><button aria-pressed="${state.past}" data-past="1">All</button></div></div>
-    <div class="chips" role="group" aria-label="Show">${[['','Everything'],['oc','On-calls'],['we','Fri / Sat'],['mo','Morning']].map(([k,l])=>`<button class="fchip" aria-pressed="${(state.uf||'')===k}" data-uf="${k}">${l}</button>`).join('')}</div>
+    <div class="chips" role="group" aria-label="Show">${[['','Everything'],['oc','On-calls'],['we','Fri / Sat / holiday'],['mo','Morning']].map(([k,l])=>`<button class="fchip" aria-pressed="${(state.uf||'')===k}" data-uf="${k}">${l}</button>`).join('')}</div>
     <div class="agenda">${weeks.filter(Boolean).map(w=>`<div class="wk"><div class="eyebrow">Week of ${fmt(Math.max(0,w[0].i-days[w[0].i].dow))}</div>${w.map(item).join('')}</div>`).join('')||'<p class="none">No more duties scheduled.</p>'}</div></div>`;
   }
   const months=[...new Set(days.map(d=>d.d.slice(0,7)))];
   return `${topbar('My schedule',esc(state.me),`<div class="note">${GRADE_NAME[st.g]}${firm?` · Firm: ${esc(firm.lead)}`:''}${isCoord(state.me)?' · Rota coordinator':''} · <button class="note" style="border:0;background:none;padding:0;text-decoration:underline" data-pickme>Change name</button></div>${months.length>1?monthTabs():''}`)}
-  <div class="stats">${stat('oc',`On-calls in ${MON[+month.slice(5)-1]}`)}${stat('we','Fri / Sat on-calls')}${stat('mo','Morning duties')}</div>
+  <div class="stats">${stat('oc',`On-calls in ${MON[+month.slice(5)-1]}`)}${stat('we','Fri / Sat / holiday on-calls')}${stat('mo','Morning duties')}</div>
   <p class="note" style="margin:6px 2px 0">Tap a number to list those duties. Tap a duty to see the whole team that day.</p>
   <button class="btn block" style="margin-top:12px" data-leave>Apply for leave</button>
   ${myLeave.length?`<div class="section"><h2>My leave requests</h2>${myLeave.map(r=>leaveCard(r)).join('')}</div>`:''}
@@ -696,7 +696,7 @@ function adminAlerts(){
 }
 // Workload overview for coordinators: compare doctors within a grade group, for one duty type and period.
 const METRICS=[
-  ['oc','All on-calls',d=>d.rota==='oc'],['we','Fri / Sat on-calls',d=>d.rota==='oc'&&days[d.i].we],
+  ['oc','All on-calls',d=>d.rota==='oc'],['we','Fri / Sat / holiday on-calls',d=>d.rota==='oc'&&days[d.i].we],
   ['tl','Team Leader',d=>d.k==='tl'],['ot','OT',d=>d.k==='ot'],['ae','A&E',d=>d.k==='ae'],['wards','Wards',d=>d.k==='wards'],
   ['mo','All morning duties',d=>d.rota==='mo'],['mc','Morning call',d=>d.k==='mcj'||d.k==='mcs'],['tr','Trauma O.T.',d=>d.k==='tr'],['sb','Standby',d=>d.k==='sb'],['scd','SCD clinic',d=>d.k==='scd'],
   ['cons','Consultant on-call days',d=>d.k==='cons']];
@@ -891,6 +891,7 @@ function activeBanner(i){
   return `<div class="oncallnow${active?'':' other'}" role="status"><div class="eyebrow">${active?'Active on-call team':'On-call team'}</div>
     <b>${active?'Active On-Call Team':'On-Call Team'} — ${dm(x.d)}</b>
     <span>Coverage: ${coverage(x.d)}</span>
+    ${x.hol?`<span class="small">Public holiday${x.hol!=='Public holiday'?' · '+esc(x.hol):''}: weekend rota</span>`:''}
     ${active&&cal!==x.d?`<span class="small">It is after midnight (${dm(cal)}). The ${dm(x.d)} team stays on call until 7:00 AM.</span>`:''}
     ${!active&&inRange?`<button class="btn" data-goto="${todayIdx}" style="margin-top:8px;min-height:36px;padding:6px 12px">Show the active team (${dm(TODAY)})</button>`:''}
     ${!inRange?`<span class="small">No rota is loaded for the active on-call date (${dm(TODAY)}). Please verify with the on-call senior/consultant.</span>`:''}</div>`;
@@ -906,7 +907,7 @@ function teamRows(i,rota){
     return `${cons}${!oc[0]?'<div class="alert bad"><span class="dot"></span><div><b>No General consultant</b> on the rota</div></div>':''}${none.length?`<p class="note" style="margin:2px 0 6px">Not covered: ${none.join(', ')}</p>`:''}
       ${row('tl','Team Leader',[oc[7]])}${row('ot','Operation Theatre',[oc[8],oc[9]])}${row('wards','Wards',[oc[10]])}${row('ae','A&E',oc.slice(11,15))}${row('interns','Rotators',[oc[15]])}${internRow(x)}`;
   }
-  if(x.dow>4)return '<p class="none">No morning duties on Fridays and Saturdays.</p>';
+  if(x.we)return `<p class="none">${x.hol?'Public holiday: no morning duties.':'No morning duties on Fridays and Saturdays.'}</p>`;
   return `${row('mcj','Junior morning call',[j])}${row('mcs','Senior morning call',[s])}${t.length?row('tr','Trauma O.T.',t):''}${row('sb','Standby & Help',sb)}${row('scd','SCD clinic',[x.mo[4]])}`;
 }
 function dutySheet(i,k){
@@ -995,7 +996,7 @@ function traumaView(){
 }
 
 // Documents (stored in the Google Sheet; shown exactly as uploaded)
-const DOC_INFO={dpp:{title:'DPP — Admission allocation (official)',hint:'February 2026'},trauma:{title:'Trauma Cases Allocation (departmental)',hint:'Result 10-7-25'}};
+const DOC_INFO={dpp:{title:'DPP — Admission allocation (official)',hint:'February 2026'},trauma:{title:'Trauma Cases Allocation (departmental)',hint:'Result 10-7-25'},prices:{title:'Price list — non-resident patients (official)',hint:'2026'}};
 const docBytes={};let docErr={};
 const b64ToBytes=b=>{const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u};
 function bytesToB64(u){let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)}
@@ -1032,9 +1033,9 @@ function docView(id){
 }
 function viewResources(){
   const tab=state.resTab||sess('orthoResTab')||'trauma';
-  const seg=`<div class="seg">${RES_TABS.map(([k,l])=>`<button aria-pressed="${tab===k||(tab==='tpdf'&&k==='trauma')||(tab==='dpdf'&&k==='dpp')}" data-restab="${k}">${l}</button>`).join('')}</div>`;
-  const body=tab==='prices'?pricesView():tab==='dpp'?dppTextView():tab==='dpdf'?`<button class="btn" data-restab="dpp" style="margin-bottom:10px">‹ Back to the DPP</button>${docView('dpp')}`:tab==='tpdf'?`<button class="btn" data-restab="trauma" style="margin-bottom:10px">‹ Back to the allocation guide</button>${docView('trauma')}`:traumaView();
-  return `${topbar('On-call resources',tab==='prices'?'Prices':tab==='dpp'||tab==='dpdf'?'DPP':'Trauma case allocation',seg)}${body}`;
+  const seg=`<div class="seg">${RES_TABS.map(([k,l])=>`<button aria-pressed="${tab===k||(tab==='tpdf'&&k==='trauma')||(tab==='dpdf'&&k==='dpp')||(tab==='ppdf'&&k==='prices')}" data-restab="${k}">${l}</button>`).join('')}</div>`;
+  const body=tab==='ppdf'?`<button class="btn" data-restab="prices" style="margin-bottom:10px">‹ Back to prices</button>${docView('prices')}`:tab==='prices'?pricesView():tab==='dpp'?dppTextView():tab==='dpdf'?`<button class="btn" data-restab="dpp" style="margin-bottom:10px">‹ Back to the DPP</button>${docView('dpp')}`:tab==='tpdf'?`<button class="btn" data-restab="trauma" style="margin-bottom:10px">‹ Back to the allocation guide</button>${docView('trauma')}`:traumaView();
+  return `${topbar('On-call resources',tab==='prices'||tab==='ppdf'?'Prices':tab==='dpp'||tab==='dpdf'?'DPP':'Trauma case allocation',seg)}${body}`;
 }
 
 // PDF viewer (pdf.js, loaded only when a document is opened)
@@ -1208,7 +1209,7 @@ function internChip(o){return STAFF[canon(o.n)]?chip(o.n):`<button class="chip" 
 function internRow(x){
   if(!x.hasIn)return '';
   const l=x.it||[];
-  return `<div class="duty" style="${cv('it')}">${tag('intern')}<div><div class="lbl">Intern</div><div class="people">${l.length?l.map(internChip).join(''):`<span class="none">${x.we?'No intern on Fridays and Saturdays.':'No intern on the interns rota.'}</span>`}</div>${l.some(o=>o.dr)?`<div class="note" style="margin-top:6px">${l.filter(o=>o.dr).map(o=>l.length>1?`${esc(o.n)} · with ${esc(o.dr)}’s firm`:`With ${esc(o.dr)}’s firm`).join('<br>')}</div>`:''}</div></div>`;
+  return `<div class="duty" style="${cv('it')}">${tag('intern')}<div><div class="lbl">Intern</div><div class="people">${l.length?l.map(internChip).join(''):`<span class="none">${x.we?(x.hol?'No intern (public holiday).':'No intern on Fridays and Saturdays.'):'No intern on the interns rota.'}</span>`}</div>${l.some(o=>o.dr)?`<div class="note" style="margin-top:6px">${l.filter(o=>o.dr).map(o=>l.length>1?`${esc(o.n)} · with ${esc(o.dr)}’s firm`:`With ${esc(o.dr)}’s firm`).join('<br>')}</div>`:''}</div></div>`;
 }
 
 // ---------- Consultant clinic & theatre days ----------
@@ -1289,7 +1290,8 @@ function priceResults(){
 function pricesView(){
   if(!PRICES){loadPrices();return pricesErr?`<div class="alert bad"><span class="dot"></span><div>${esc(pricesErr)} <button class="btn" data-pretry style="margin-top:6px;min-height:34px;padding:4px 12px">Try again</button></div></div>`:'<div class="boot" style="margin-top:8vh"><div class="spin"></div><p class="note">Loading the price list…</p></div>'}
   const g=state.prg||'ortho';
-  return `<div class="section" style="margin-top:6px;gap:8px">
+  return `<button class="btn block" data-restab="ppdf" style="margin-top:6px">View original PDF</button>
+  <div class="section" style="margin-top:10px;gap:8px">
     <input class="search" id="prq" type="search" placeholder="Search: x-ray humerus, ORIF ankle, below knee cast, MRI knee…" value="${esc(state.prq||'')}" autocomplete="off" aria-label="Search prices">
     <div class="chips" role="group" aria-label="Common">${PR_QUICK.map(q=>`<button class="fchip" aria-pressed="${(state.prq||'').toLowerCase()===q.toLowerCase()}" data-prq="${esc(q)}">${esc(q)}</button>`).join('')}</div>
     <div class="chips" role="group" aria-label="Show">${PR_GROUPS.map(([k,l])=>`<button class="fchip" aria-pressed="${g===k}" data-prg="${k}">${l}</button>`).join('')}</div></div>
@@ -1639,7 +1641,19 @@ function parseOnCall(g){
     if(ns.length>1&&k.slot!=='ae')warn.push({cell:cellRef(r,k.c),issue:'multiple_names',detail:raw})}
   const by={};out.forEach(a=>{if(a.slot==='ae')(by[a.date]=by[a.date]||[]).push(a)});Object.values(by).forEach(a=>a.forEach((x,i)=>x.position=i+1));
   const last=ds.length?ds[ds.length-1].r:sr;
-  return {month:ym,assignments:out,leave:parseFooterLeave(g.slice(last+1),ym,warn),warnings:warn};
+  return {month:ym,assignments:out,leave:parseFooterLeave(g.slice(last+1),ym,warn),holidays:parseHolidays(g.slice(last+1),ym,warn),warnings:warn};
+}
+// Lines under the on-call table starting with "Holiday(s)", e.g. "Holidays: 16-17 National Day, 1/1 New Year".
+// Those days are treated like Friday/Saturday (weekend rota, no morning duties).
+function parseHolidays(rows,ym,warn){
+  const out=[];
+  rows.map(r=>r.map(norm).filter(Boolean).join(' ')).filter(t=>/^(public |official |national )?holidays?\b/i.test(t)).forEach(line=>{
+    line.replace(/^.*?holidays?\s*[:;\-–]?\s*/i,'').split(/\s*[,،&]\s*(?=\d)/).forEach(part=>{
+      const m=part.match(/^(\d{1,2}(?:\/\d{1,2})?(?:\s*[-–]\s*\d{1,2}(?:\/\d{1,2})?)?)\s*[:\-–]?\s*(.*)$/);if(!m)return;
+      const r=parseRange(m[1].replace(/\s+/g,''),ym);
+      if(r)out.push({s:r[0],e:r[1],name:m[2].replace(/[()]/g,'').replace(/[,.;]+$/,'').trim()});else warn.push({issue:'leave_unreadable',detail:'Holiday: '+part});
+    })});
+  return out;
 }
 function parseMorning(g){
   const warn=[],out=[],ym=findMonth(g);
@@ -1775,7 +1789,7 @@ function buildData(p){
     if(!M.oc){warnings.push({tab:M.moTab,issue:'no_oncall_tab',detail:`No on-call tab for ${key}, so this month is not shown`});return}
     if(!M.oc.assignments.length){warnings.push({tab:M.ocTab,issue:'empty_month',detail:`${key} has no names yet, so it is not shown`});return}
     const [y,m]=key.split('-').map(Number),n=new Date(Date.UTC(y,m,0)).getUTCDate(),byDate={};
-    for(let d=1;d<=n;d++){const iso=isoDate(y,m,d);byDate[iso]={d:iso,dow:dowOf(iso),oc:Array(16).fill(''),mo:['','',[],['','',''],''],cells:[],hasIn:!!M.in,it:[]};days.push(byDate[iso])}
+    for(let d=1;d<=n;d++){const iso=isoDate(y,m,d);byDate[iso]={d:iso,dow:dowOf(iso),oc:Array(16).fill(''),mo:['','',[],['','',''],''],hol:'',cells:[],hasIn:!!M.in,it:[]};days.push(byDate[iso])}
     if(M.in)Object.entries(M.in.sup).forEach(([n,ps])=>ps.forEach(p=>internSup.push({n:canon(n),a:isoDate(y,m,p.a),b:isoDate(y,m,p.b),dr:p.dr})));
     if(M.in)Object.entries(M.in.byDate).forEach(([iso,ns])=>{const x=byDate[iso];if(!x)return;const dd=+iso.slice(8);
       ns.forEach(n=>seen.add(n));x.it=ns.map(n=>({n:canon(n),dr:((M.in.sup[up(n)]||[]).find(p=>p.a<=dd&&dd<=p.b)||{}).dr||''}))});
@@ -1789,6 +1803,7 @@ function buildData(p){
     M.oc.assignments.forEach(a=>add(a,M.ocTab,true));
     if(M.mo)M.mo.assignments.forEach(a=>add(a,M.moTab,false));
     M.oc.leave.forEach(l=>leave.push({n:canon(l.name),s:l.start,e:l.end,kind:''}));
+    (M.oc.holidays||[]).forEach(h=>Object.values(byDate).forEach(x=>{if(h.s<=x.d&&x.d<=h.e)x.hol=h.name||'Public holiday'}));
   });
   Object.entries(unknown).forEach(([n,cells])=>{people.push({n,g:'unconfirmed',status:'unknown'});warnings.push({issue:'unknown_name',detail:n,cells})});
   people.forEach(s=>{const c=consCols[s.n];if(s.g==='consultant'&&c){const best=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];s.sub=SUB_KEYS[+best[0]]}});
