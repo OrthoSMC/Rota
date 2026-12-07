@@ -664,11 +664,11 @@ function reqCard(r){
 
 // ---------- Team ----------
 function viewTeam(){
-  const tabs=`<div class="seg"><button aria-pressed="${state.teamTab==='staff'}" data-teamtab="staff">Staff</button><button aria-pressed="${state.teamTab==='firms'}" data-teamtab="firms">Firms</button><button aria-pressed="${state.teamTab==='dir'}" data-teamtab="dir">Directory</button></div>`;
+  const tabs=`<div class="seg"><button aria-pressed="${state.teamTab==='firms'}" data-teamtab="firms">Firms</button><button aria-pressed="${state.teamTab==='dir'}" data-teamtab="dir">Directory</button></div>`;
   const order=['consultant','senior','transitional','junior','rotator','intern'];
   let body;
   if(state.teamTab==='dir'){body=directoryView()}
-  else if(state.teamTab==='firms'){
+  else if(state.teamTab!=='dir'){
     const fv=state.firmView||'firms';
     const fseg=`<div class="seg" style="margin-bottom:10px"><button aria-pressed="${fv==='firms'}" data-firmview="firms">Firms</button><button aria-pressed="${fv==='assign'}" data-firmview="assign">Firm assignments</button></div>`;
     body=fv==='assign'?`${fseg}<p class="note" style="margin:0 0 10px">Which days each consultant has clinic and theatre.</p>${firmAssignments()}`
@@ -1302,12 +1302,14 @@ function pricesView(){
 
 // ---------- Phone directory ----------
 // Numbers live in the "Phone" column (G) of the Staff tab and in the interns rota tabs.
-// Loaded separately from the rota data when the app opens (no code needed), and kept on the phone.
-let PH=store.get('phones',null);
+// Only sent by the Apps Script with the department passcode, asked once per phone/computer and then remembered.
+store.set('phones',null);let PH=store.get('phones2',null);
 const phoneOf=n=>PH&&PH.map?(PH.map[canon(n)]||PH.map[n]||''):'';
 const telNum=p=>{const d=String(p).replace(/[^\d+]/g,'');return /^\d{8}$/.test(d)?'+973'+d:d};
 const PHONE_IC=S('<path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>');
-function unlockCard(){return phonesErr?`<div class="card"><b>Phone numbers could not load.</b><p class="note" style="margin:6px 0 0">${esc(phonesErr)}</p><button class="btn" data-phretry style="margin-top:8px">Try again</button></div>`:'<div class="card note">Loading phone numbers…</div>'}
+function unlockCard(){return `<div class="card" style="display:flex;flex-direction:column;gap:10px"><b>Enter the department passcode</b><span class="note">Phone numbers are for department staff only. You only need to do this once on this phone or computer.</span>
+  <input class="search" id="pcode" type="password" inputmode="numeric" placeholder="Passcode" autocomplete="off" aria-label="Passcode"><p class="note" id="pcerr" ${phonesErr?'':'hidden'} style="color:var(--alert);margin:0">${esc(phonesErr)}</p>
+  <button class="btn primary block" data-unlock>Show phone numbers</button></div>`}
 function phoneBlock(n){
   if(!PH)return unlockCard();
   const p=phoneOf(n);
@@ -1317,13 +1319,29 @@ function phoneBlock(n){
 }
 // Numbers load in the background when the app opens; the last copy is kept on the phone for offline use.
 let phonesErr='';
-function refreshPhones(){
-  if(DEMO.demoPhones){PH={map:DEMO.demoPhones,at:Date.now()};return}
-  phonesErr='';
-  apiGet({action:'phones'}).then(r=>{PH={map:r.phones||{},at:Date.now()};store.set('phones',PH);rerenderPhones()})
-    .catch(e=>{if(!PH){phonesErr=String(e.message||e);rerenderPhones()}});
+// Wrong tries lock only this phone/computer: 5 wrong in a row → wait 15 minutes.
+const devId=(()=>{let d=store.get('dev',null);if(!d){d=Math.random().toString(36).slice(2,12)+Date.now().toString(36);store.set('dev',d)}return d})();
+async function unlockPhones(code,btn){
+  code=String(code||'').trim();if(!code){phonesErr='Enter the passcode.';rerenderPhones();return}
+  const lk=store.get('plock',{n:0,until:0});
+  if(lk.until>Date.now()){phonesErr=`Too many wrong tries on this device. Try again in ${Math.ceil((lk.until-Date.now())/60000)} min.`;rerenderPhones();return}
+  if(btn){btn.disabled=true;btn.textContent='Checking…'}
+  try{const r=DEMO.demoPhones?(code===DEMO.demoCode?{phones:DEMO.demoPhones}:{error:'Wrong passcode'}):await apiGet({action:'phones',code,dev:devId});
+    if(r.error)throw new Error(r.error);
+    PH={map:r.phones||{},at:Date.now()};phonesErr='';store.set('phones2',PH);store.set('pcode',code);store.set('plock',{n:0,until:0});rerenderPhones()}
+  catch(e){const m=String(e.message||e);
+    if(/wrong/i.test(m)){const n=(lk.n||0)+1,locked=n>=5;store.set('plock',{n:locked?0:n,until:locked?Date.now()+15*60000:0});
+      phonesErr=locked?'Too many wrong tries on this device. Try again in 15 min.':`Wrong passcode. ${5-n} tr${5-n===1?'y':'ies'} left.`}
+    else phonesErr=m;rerenderPhones()}
 }
-function rerenderPhones(){const h=document.querySelector('.sheet h3');if(h&&document.querySelector('.sheet')){if(STAFF[h.textContent]||PH)personSheet(h.textContent)}else if(route()==='team'&&state.teamTab==='dir')render()}
+// With a saved passcode, refresh the numbers in the background (new numbers appear without asking again).
+function refreshPhones(){
+  if(DEMO.demoPhones)return;
+  const c=store.get('pcode',null);if(!c)return;
+  apiGet({action:'phones',code:c,dev:devId}).then(r=>{PH={map:r.phones||{},at:Date.now()};store.set('phones2',PH);rerenderPhones()})
+    .catch(e=>{if(/wrong/i.test(String(e.message))){PH=null;store.set('phones2',null);store.set('pcode',null);rerenderPhones()}});
+}
+function rerenderPhones(){const h=document.querySelector('.sheet h3');if(h&&document.querySelector('.sheet')){personSheet(h.textContent)}else if(route()==='team'&&state.teamTab==='dir')render()}
 function directoryView(){
   if(!PH)return unlockCard();
   const q=(state.dirq||'').trim().toUpperCase();
@@ -1400,7 +1418,7 @@ document.addEventListener('click',e=>{
     try{navigator.clipboard.writeText(ta.value).then(done,fallback)}catch(err){fallback()}return}
   const ps=t.closest('[data-past]');if(ps){state.past=ps.dataset.past==='1';render();return}
   const tt=t.closest('[data-teamtab]');if(tt){state.teamTab=tt.dataset.teamtab;render();return}
-  if(t.closest('[data-phretry]')){refreshPhones();rerenderPhones();return}
+  const ul=t.closest('[data-unlock]');if(ul){unlockPhones((document.getElementById('pcode')||{}).value,ul);return}
   const fvb=t.closest('[data-firmview]');if(fvb){state.firmView=fvb.dataset.firmview;render();return}
   const pg=t.closest('[data-prg]');if(pg){state.prg=pg.dataset.prg;render();const q=document.getElementById('prq');if(q&&state.prq)q.focus();return}
   const pq2=t.closest('[data-prq]');if(pq2){state.prq=state.prq&&state.prq.toLowerCase()===pq2.dataset.prq.toLowerCase()?'':pq2.dataset.prq;render();return}
@@ -1429,7 +1447,7 @@ document.addEventListener('click',e=>{
   const to=t.closest('[data-to]');if(to){window._swap.to=to.dataset.to;window._swap.back=null;document.querySelectorAll('[data-to]').forEach(b=>b.setAttribute('aria-pressed',b===to));swapUI();return}
   if(t.closest('#sendswap')){const s=window._swap,b=t.closest('#sendswap'),x=days[s.i];const c=(x.cells||[]).find(c=>c.k===s.k&&canon(c.n)===state.me);if(!c){toast('Could not find this duty in the Sheet. Ask a coordinator.',true);return}let back=null;if(s.kind==='exchange'){if(!s.back)return;const y=days[s.back.i],bc=(y.cells||[]).find(c=>c.k===s.back.k&&canon(c.n)===s.to);if(!bc){toast('Could not find their duty in the Sheet. Ask a coordinator.',true);return}back={date:y.d,duty:DUTY[s.back.k].label,cell:bc.cell}}b.disabled=true;b.textContent='Sending…';apiPost({action:'swap',from:state.me,to:s.to,date:x.d,duty:DUTY[s.k].label,kind:s.kind,cell:c.cell,back}).then(res=>{remember({type:'swap',id:res.id,from:state.me,to:s.to,date:x.d,duty:DUTY[s.k].label,kind:s.kind,backDate:back&&back.date,backDuty:back&&back.duty,status:'Pending'});localLists();closeSheet();render();toast('Request sent to the coordinators')}).catch(e=>{b.disabled=false;b.textContent='Send to '+s.to;toast(esc(e.message),true)});return}
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='pcode'){unlockPhones(e.target.value,document.querySelector('[data-unlock]'));return}if(e.key==='Escape')closeSheet()});
 document.addEventListener('change',e=>{if(['lfrom','lto'].includes(e.target.id))updateLeaveClash();if(e.target.id==='lvdate'){state.lvDate=e.target.value;render();return}if(e.target.id==='wsort'){state.wSort=e.target.value;render()}});
 document.addEventListener('input',e=>{if(e.target.id==='dirq'){state.dirq=e.target.value;const b=document.getElementById('dirres');if(b){const tmp=document.createElement('div');tmp.innerHTML=directoryView();const nb=tmp.querySelector('#dirres');if(nb)b.innerHTML=nb.innerHTML}return}if(e.target.id==='prq'){state.prq=e.target.value;const b=document.getElementById('prres');if(b&&PRICES)b.innerHTML=priceResults();return}if(e.target.id==='tq'){state.tq=e.target.value;const pos=e.target.selectionStart;render();const q=document.getElementById('tq');q.focus();q.setSelectionRange(pos,pos);return}if(e.target.id==='swq'){window._swap.q=e.target.value.trim().toUpperCase();swapList();return}if(e.target.id==='dq'){state.dq=e.target.value;const pos=e.target.selectionStart;render();const q=document.getElementById('dq');q.focus();q.setSelectionRange(pos,pos);return}if(e.target.id==='edq'){const q=e.target.value.trim().toUpperCase();document.querySelectorAll('[data-edto]').forEach(b=>{b.hidden=!!q&&!b.dataset.edto.includes(q)});return}if(e.target.id==='pq'){state.pq=e.target.value;clearTimeout(window._pqT);window._pqT=setTimeout(()=>pdfSearch(state.pq),250);return}if(e.target.id==='sq'){state.sq=e.target.value;const pos=e.target.selectionStart;render();const q=document.getElementById('sq');q.focus();q.setSelectionRange(pos,pos);return}if(e.target.id==='nameq'){document.getElementById('namelist').innerHTML=nameList(e.target.value);return}if(e.target.id==='q'){state.q=e.target.value;const pos=e.target.selectionStart;render();const q=document.getElementById('q');q.focus();q.setSelectionRange(pos,pos)}});
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0);if(route()==='rota'&&!state.grid&&days[state.date].d.startsWith(state.month))scrollToDay(state.date)});
